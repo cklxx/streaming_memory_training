@@ -15,7 +15,9 @@ NSTORE = sum(1 for f in FACL if f > 0)
 @torch.no_grad()
 def stream100(S, seed, VCc, nsched, nsec, hook=None, track=None, facl=None):
     FACL_ = facl or FACL; nstore = sum(1 for f in FACL_ if f > 0); torch.manual_seed(seed)
-    nC = len(S['spans']); P = S['P']; cache = fwd(S, 0, P, None); NKV = cache.layers[FULL[0]].keys.shape[1]; NKVH['n'] = NKV
+    nC = len(S['spans']); P = S['P']; cache = fwd(S, 0, P, None)
+    # P=0 (no text prefix) leaves cache=None; take KV head count from the model config instead
+    NKV = cache.layers[FULL[0]].keys.shape[1] if cache is not None else int(model.config.text_config.num_key_value_heads); NKVH['n'] = NKV
     otok = [torch.zeros(NKV, 0, dtype=torch.long, device=DEV) for _ in FULL]; oscr = [torch.zeros(NKV, 0, device=DEV) for _ in FULL]
     rtok = torch.zeros(0, dtype=torch.long, device=DEV); rchk = torch.zeros(0, dtype=torch.long, device=DEV); ruse = [torch.zeros(NKV, 0, device=DEV) for _ in FULL]
     st = dict(over_base_max=-10 ** 9, n_evict=0); vc = {f: 0 for f in set(FACL_) if f > 0}

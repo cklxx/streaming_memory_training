@@ -78,9 +78,39 @@ for _i, _l in enumerate(lm.layers):
     _l.register_forward_hook(_mk('block', _i)); _l.mlp.register_forward_hook(_mk('mlp', _i))
     if _i in FULL: _l.self_attn.register_forward_hook(_mk('attn', _i))
     else: _l.linear_attn.register_forward_hook(_mk('lin', _i))
-def lin_states(c): return {i: (c.layers[i].recurrent_states.clone(), c.layers[i].conv_states.clone()) for i in LIN}
+def _clone_state(x):
+    """Snapshot a linear-attn cache state. transformers 5.17 stores conv/recurrent states as dicts of tensors."""
+    if x is None:
+        return None
+    if torch.is_tensor(x):
+        return x.clone()
+    if isinstance(x, dict):
+        return {k: _clone_state(v) for k, v in x.items()}
+    raise TypeError(f"unsupported lin state type: {type(x)}")
+
+def _set_state(dst, src):
+    """Restore a lin_states snapshot; copy_ into existing tensors when shapes match (TF 5.17 static addresses)."""
+    if src is None:
+        return None
+    if torch.is_tensor(src):
+        if torch.is_tensor(dst) and dst.shape == src.shape and dst.dtype == src.dtype and dst.device == src.device:
+            dst.copy_(src)
+            return dst
+        return src.clone()
+    if isinstance(src, dict):
+        if isinstance(dst, dict):
+            for k, v in src.items():
+                dst[k] = _set_state(dst[k], v) if k in dst else _clone_state(v)
+            return dst
+        return _clone_state(src)
+    raise TypeError(f"unsupported lin state type: {type(src)}")
+
+def lin_states(c): return {i: (_clone_state(c.layers[i].recurrent_states), _clone_state(c.layers[i].conv_states)) for i in LIN}
 def set_lin(c, st):
-    for i, (r, cv) in st.items(): c.layers[i].recurrent_states = r.clone(); c.layers[i].conv_states = cv.clone()
+    for i, (r, cv) in st.items():
+        layer = c.layers[i]
+        layer.recurrent_states = _set_state(layer.recurrent_states, r)
+        layer.conv_states = _set_state(layer.conv_states, cv)
 def kv_of(c): return {li: (c.layers[li].keys, c.layers[li].values) for li in FULL}
 def set_kv(c, kv):
     for li, (k, v) in kv.items(): c.layers[li].keys = k; c.layers[li].values = v
@@ -115,7 +145,7 @@ def apass(cache, mp, sid, cap=False, lens=False, patch=None, last=False, state=N
     att: dict(kid=LongTensor key->segment id for context keys, nseg=int) -> per-layer per-head segment masses."""
     st = lin_states(cache); orig = kv_of(cache)
     if state is not None:
-        for i, (r, cv) in state.items(): cache.layers[i].recurrent_states = r.clone(); cache.layers[i].conv_states = cv.clone()
+        set_lin(cache, state)
     ST['cap'] = {} if (cap or lens) else None; ST['patch'] = patch; ST['last'] = last; CAP['on'] = att is not None; CAP['H'] = {}
     try:
         L = len(sid); e = model.get_input_embeddings()(sid[None]); p = (mp + 1 + torch.arange(L, device=DEV)).view(1, 1, -1).expand(3, 1, -1)

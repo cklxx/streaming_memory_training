@@ -15,28 +15,14 @@ lm = model.model.language_model
 LT = model.config.text_config.layer_types; FULL = [i for i, t in enumerate(LT) if t == 'full_attention']
 VTOK = model.config.video_token_id; VEND = proc.tokenizer.convert_tokens_to_ids('<|vision_end|>'); VSTART = proc.tokenizer.convert_tokens_to_ids('<|vision_start|>')
 LET = {L: sorted({proc.tokenizer.encode(L, add_special_tokens=False)[0], proc.tokenizer.encode(' ' + L, add_special_tokens=False)[0]}) for L in LETTERS}
-# ---- Gated DeltaNet: continue recurrent + conv state across multi-token chunks (same patch as splice_stream.py)
+# ---- Gated DeltaNet: transformers 5.17 already continues conv/recurrent state across multi-token
+# chunks (update_conv_state + chunk_gated_delta_rule). The old tensor cache workaround is incompatible
+# with conv_states being a per-state dict. Keep a thin wrapper for empty sequences and kwargs.
 GDN = type(lm.layers[[i for i, t in enumerate(LT) if t == 'linear_attention'][0]].linear_attn); ORIG = GDN.forward
-def gdn_forward(self, hidden_states, cache_params=None, attention_mask=None):
-    B, L, _ = hidden_states.shape
-    if not (cache_params is not None and cache_params.has_previous_state(self.layer_idx) and L > 1):
-        return ORIG(self, hidden_states, cache_params=cache_params, attention_mask=attention_mask)
-    layer = cache_params.layers[self.layer_idx]; Kc = self.conv_kernel_size
-    mixed = self.in_proj_qkv(hidden_states).transpose(1, 2)
-    z = self.in_proj_z(hidden_states).reshape(B, L, -1, self.head_v_dim)
-    b = self.in_proj_b(hidden_states); a = self.in_proj_a(hidden_states)
-    xin = torch.cat([layer.conv_states[..., 1:].to(mixed.dtype), mixed], -1)
-    layer.conv_states = xin[..., -Kc:].detach().to(layer.conv_states.dtype).clone()
-    mixed = F.silu(self.conv1d(xin)[..., Kc - 1:Kc - 1 + L]).transpose(1, 2)
-    q, k, v = torch.split(mixed, [self.key_dim, self.key_dim, self.value_dim], dim=-1)
-    q = q.reshape(B, L, -1, self.head_k_dim); k = k.reshape(B, L, -1, self.head_k_dim); v = v.reshape(B, L, -1, self.head_v_dim)
-    beta = b.sigmoid(); g = -self.A_log.float().exp() * F.softplus(a.float() + self.dt_bias)
-    if self.num_v_heads // self.num_k_heads > 1:
-        q = q.repeat_interleave(self.num_v_heads // self.num_k_heads, dim=2); k = k.repeat_interleave(self.num_v_heads // self.num_k_heads, dim=2)
-    o, last = self.chunk_gated_delta_rule(q, k, v, g=g, beta=beta, initial_state=layer.recurrent_states.clone(), output_final_state=True, use_qk_l2norm_in_kernel=True)
-    cache_params.update_recurrent_state(last.detach(), self.layer_idx)
-    o = self.norm(o.reshape(-1, self.head_v_dim), z.reshape(-1, self.head_v_dim)).reshape(B, L, -1)
-    return self.out_proj(o)
+def gdn_forward(self, hidden_states, cache_params=None, attention_mask=None, **kwargs):
+    if hidden_states.shape[1] == 0:
+        return hidden_states
+    return ORIG(self, hidden_states, cache_params=cache_params, attention_mask=attention_mask, **kwargs)
 GDN.forward = gdn_forward
 # ---- capture inputs of full-attention layers (post input_layernorm hidden states)
 CAP = {'on': False, 'H': {}}
@@ -89,6 +75,9 @@ def vis(S, k):
     return S['VC'][k]
 @torch.no_grad()
 def fwd(S, a, b, cache, ks=()):
+    # transformers 5.17 chat templates can leave no text prefix (P=0); official GDN cannot reshape an empty sequence
+    if a >= b:
+        return cache
     ids = S['ids'][a:b]; e = model.get_input_embeddings()(ids[None]); m = ids == VTOK
     if m.any(): e[0, m] = torch.cat([vis(S, k) for k in ks], 0)
     return lm(inputs_embeds=e, position_ids=S['pos'][:, :, a:b], past_key_values=cache, use_cache=True).past_key_values
