@@ -35,6 +35,7 @@ KV_LAB = {
     'vnorm': 'Later-Use × ||V||',
     'ada_budget': 'Later-Use + adaptive budget',
     'temporal_cov': 'Later-Use + temporal coverage',
+    'visual_shared': 'Later-Use + visual-only shared KV',
 }
 kv_seen = []
 for x in V.values():

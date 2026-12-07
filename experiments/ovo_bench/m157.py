@@ -23,7 +23,7 @@ section (nsec = 0). Only the retention score of entries leaving the recent windo
           --reuse-baselines DIR runs only Bsub and copies base/Brand/Brec logits and
           store sizes from a finished jsonl directory (same budget check still runs).
 
-          --kv-algo {kv_merge,vnorm,ada_budget,temporal_cov} replaces Bsub with a
+          --kv-algo {kv_merge,vnorm,ada_budget,temporal_cov,visual_shared} replaces Bsub with a
           domain-agnostic KV retention method (see kv_algo.py). The paper later-use
           score u_j is kept; only eviction / scoring / per-layer caps change. Total
           KV budget is exactly the same as base. base / Brand / Brec are not modified
@@ -61,6 +61,7 @@ ap.add_argument('--part', type=int, default=0)
 ap.add_argument('--nparts', type=int, default=1)
 ap.add_argument('--outdir', default='results/r157/lvb')
 ap.add_argument('--smoke', type=int, default=0)
+ap.add_argument('--videos', default='', help='Optional comma-separated video IDs to evaluate instead of --part/--nparts.')
 ap.add_argument('--alpha', type=float, default=SUB.DEFAULT_ALPHA)
 ap.add_argument('--subject-mode', choices=['unsupervised', 'yolo', 'yolo_ocr'], default='unsupervised')
 ap.add_argument('--yolo-weights', default='/data02/later-use/models/yolo/yolo26m-seg.pt')
@@ -77,7 +78,15 @@ ap.add_argument('--kv-merge-tau', type=float, default=kv_algo.DEFAULT_TAU)
 ap.add_argument('--kv-cov-frac', type=float, default=kv_algo.DEFAULT_COV_FRAC)
 ap.add_argument('--kv-ada-lo', type=float, default=kv_algo.DEFAULT_ADA_LO)
 ap.add_argument('--kv-ada-hi', type=float, default=kv_algo.DEFAULT_ADA_HI)
-ap.add_argument('--kv-smoke-all', action='store_true', help='With --smoke, run base plus all four kv methods in one process.')
+ap.add_argument('--kv-nonvis-scale', type=float, default=kv_algo.DEFAULT_NONVIS_SCALE,
+                help='For visual_shared: score multiplier on non-visual tokens (ids != VTOK). Default 0.0.')
+ap.add_argument('--kv-sink-tokens', type=int, default=kv_algo.DEFAULT_SINK_TOKENS,
+                help='For visual_shared: pin the first K stream tokens as attention sinks. Default 16.')
+ap.add_argument('--kv-no-shared-all', action='store_true',
+                help='For visual_shared: disable cross-layer/head shared ranking (per-head ablation).')
+ap.add_argument('--kv-facl', default='',
+                help='For visual_shared: optional colon-separated layer budget factors summing to sum(FACL), e.g. 2:3:1:0:0:0.')
+ap.add_argument('--kv-smoke-all', action='store_true', help='With --smoke, run base plus all kv methods in one process.')
 args = ap.parse_args()
 if args.alpha < 0:
     raise SystemExit('alpha must be >= 0; alpha 0 keeps the paper later-use score')
@@ -110,9 +119,17 @@ for v in order:
 # hour-long videos that used to lead every shard.
 for j in range(args.nparts):
     assign[j].sort(key=lambda v: (need[v], v))
-vids = [sorted(VALL, key=lambda v: need[v])[0]] if args.smoke else assign[args.part]
+if args.videos.strip():
+    want = [x.strip() for x in args.videos.split(',') if x.strip()]
+    unknown = [x for x in want if x not in set(VALL)]
+    if unknown:
+        raise SystemExit(f'--videos not in LVBench set: {unknown}')
+    vids = want
+else:
+    vids = [sorted(VALL, key=lambda v: need[v])[0]] if args.smoke else assign[args.part]
 qof = lambda v: sorted(i for i in QALL if QALL[i]['video_rel'] == v)
 FBASE = list(m100lib.FACL)
+KV_FACL = kv_algo.parse_facl(args.kv_facl, len(FBASE), sum(FBASE)) if args.kv_facl.strip() else None
 _vcfg = getattr(model.config, 'vision_config', None)
 MERGE = int(getattr(_vcfg, 'spatial_merge_size', 2) if _vcfg is not None else 2)
 NEED_SUBJECT = (not KV_SMOKE_ALL) and KV_ALGO == 'base'
@@ -136,10 +153,10 @@ def _eq(a, b):
 def _same_budget(lay_a, lay_b, algo):
     if lay_a is None or lay_b is None:
         return False
-    if algo == 'ada_budget':
+    if algo == 'ada_budget' or (algo == 'visual_shared' and KV_FACL is not None and KV_FACL != FBASE):
         return sum(lay_a) == sum(lay_b)
     return list(lay_a) == list(lay_b)
-def _enable_kv(name, mode):
+def _enable_kv(name, mode, ids=None):
     """Hooks on only for the kv method stream; paper / Brand / Brec stay hook-free."""
     kv_algo.clear_hooks(SUB.RETS)
     use = None
@@ -149,7 +166,9 @@ def _enable_kv(name, mode):
         use = KV_ALGO
     if use:
         kv_algo.enable(SUB.RETS, use, SUB.RETSC, tau=args.kv_merge_tau, cov_frac=args.kv_cov_frac,
-                       ada_lo=args.kv_ada_lo, ada_hi=args.kv_ada_hi)
+                       ada_lo=args.kv_ada_lo, ada_hi=args.kv_ada_hi,
+                       nonvis_scale=args.kv_nonvis_scale, sink_tokens=args.kv_sink_tokens,
+                       shared_all=(not args.kv_no_shared_all), facl=KV_FACL, ids=ids, vtok=VTOK)
     return use
 def load_baseline(v):
     fp = f'{REUSE}/{v}.jsonl'
@@ -192,7 +211,7 @@ def one(v):
     frames_arr = V.arr if NEED_FRAMES else None
     V.arr = None
     S = build_gpu(Bc); S['ks'] = Bc['ks']; nC = len(S['spans']); P = S['P']; mp = maxpos(S, nC - 1); tim = {'prep': 0.0}; VCc = vision_all(S); tim['prep'] = round(time.time() - t0, 1)
-    qs = qof(v)[:args.smoke] if args.smoke else qof(v); LG = {i: {} for i in qs}; SM = {'segments': 0, 'alpha': args.alpha, 'subject_mode': args.subject_mode, 'kv_algo': KV_ALGO if not KV_SMOKE_ALL else 'all'}; LAY = {}; OVR = {}; KVSTAT = {}
+    qs = qof(v)[:args.smoke] if args.smoke else qof(v); LG = {i: {} for i in qs}; SM = {'segments': 0, 'alpha': args.alpha, 'subject_mode': args.subject_mode, 'kv_algo': KV_ALGO if not KV_SMOKE_ALL else 'all', 'kv_nonvis_scale': args.kv_nonvis_scale, 'kv_sink_tokens': args.kv_sink_tokens, 'kv_shared_all': (not args.kv_no_shared_all), 'kv_facl': KV_FACL}; LAY = {}; OVR = {}; KVSTAT = {}
     if REUSE:
         SM['reused_baselines'] = REUSE
         base_lg, base_v = load_baseline(v)
@@ -222,7 +241,7 @@ def one(v):
     with torch.no_grad():
         for name, mode in VARS:
             SUB.RETS.update(mode=mode, alpha=args.alpha, tracker=None, observe=None, _lv=None, _m=None)
-            used = _enable_kv(name, mode)
+            used = _enable_kv(name, mode, ids=S['ids'])
             tr = None
             if mode == 'subject':
                 tr = make_subject_tracker()

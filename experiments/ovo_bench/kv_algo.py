@@ -34,6 +34,17 @@ patched loop is a no-op around the original top-C eviction, so ``base`` /
                  slots (plus any empty-bin leftover) are filled by global
                  top-u_j among the rest. Same cap C.
 
+  visual_shared  Suppress non-visual boundary/timestamp sink tokens
+                 (``ids != VTOK``, scaled by ``nonvis_scale``, default 0.0)
+                 while pinning the first ``sink_tokens`` stream tokens
+                 (default 16, matching the opening prompt header when P=0),
+                 and (by default, ``shared_all=True``) sum leaving later-use
+                 scores ``u_j`` across all active store layers and KV heads so
+                 every unit selects the same aligned tokens. Optionally accepts
+                 ``facl`` (e.g. ``2:3:1:0:0:0``) with the exact same total sum
+                 as ``m100lib.FACL`` to shift capacity toward Layer 7 without
+                 enlarging total KV bytes.
+
 Hyperparameters are stored on RETS and can be overridden from m157 CLI flags.
 Run ``python kv_algo.py`` for CPU unit tests (no checkpoint, no GPU).
 """
@@ -47,14 +58,20 @@ import torch
 import torch.nn.functional as F
 
 
-ALGOS = ('kv_merge', 'vnorm', 'ada_budget', 'temporal_cov')
+ALGOS = ('kv_merge', 'vnorm', 'ada_budget', 'temporal_cov', 'visual_shared')
 DEFAULT_TAU = 0.85
 DEFAULT_COV_FRAC = 0.25
 DEFAULT_ADA_LO = 0.5
 DEFAULT_ADA_HI = 1.5
+DEFAULT_NONVIS_SCALE = 0.0
+DEFAULT_SINK_TOKENS = 16
+DEFAULT_SHARED_ALL = True
+SINK_SCORE = 1e6
 MERGE_BATCH = 256
 HOOK_KEYS = ('kv_algo', 'kv_prepare', 'kv_caps', 'kv_rescore', 'kv_select', 'kv_merge',
-             'kv_tau', 'kv_cov_frac', 'kv_ada_lo', 'kv_ada_hi', 'kv_stats')
+             'kv_tau', 'kv_cov_frac', 'kv_ada_lo', 'kv_ada_hi',
+             'kv_nonvis_scale', 'kv_sink_tokens', 'kv_shared_all', 'kv_facl',
+             'kv_ids', 'kv_vtok', 'kv_stats')
 
 
 def _finite(x):
@@ -290,6 +307,99 @@ def make_select_temporal(RETS):
     return hook
 
 
+def parse_facl(spec, expected_len, expected_sum):
+    """Parse a colon-separated layer budget factor list preserving total KV sum."""
+    if spec is None or spec == '':
+        return None
+    vals = [int(x.strip()) for x in str(spec).split(':') if x.strip() != ''] if isinstance(spec, str) else [int(x) for x in spec]
+    if len(vals) != expected_len:
+        raise ValueError(f'kv_facl length {len(vals)} != expected {expected_len}: {vals}')
+    if any(v < 0 for v in vals):
+        raise ValueError(f'kv_facl must be non-negative: {vals}')
+    if sum(vals) != expected_sum:
+        raise ValueError(f'kv_facl sum {sum(vals)} != base sum {expected_sum}: {vals}')
+    return vals
+
+
+def select_shared_head0(cscr, ctok, cap):
+    """Select top-cap columns from head 0 and share identically across KV heads."""
+    H, N = cscr.shape
+    if cap <= 0 or N == 0:
+        return torch.zeros(H, 0, dtype=torch.long, device=cscr.device)
+    k = min(int(cap), N)
+    idx = cscr[0].topk(k, dim=0).indices
+    return idx[None].expand(H, -1)
+
+
+def make_prepare_visual_shared(RETS):
+    """Score-time visual-only sink suppression + optional cross-layer shared ranking & FACL."""
+    vc_custom = {}
+
+    def prepare(ctx):
+        FACL = ctx['FACL']
+        ruse = ctx['ruse']
+        lv = ctx['lv']
+        nf = int(ctx['nf'])
+        NKV = int(ctx['NKV'])
+        base = int(ctx['base'])
+        carve = int(ctx['carve'])
+        score_layers = [j for j, f in enumerate(FACL) if f > 0]
+        custom_facl = RETS.get('kv_facl')
+        if custom_facl is not None:
+            for f in set(custom_facl):
+                if f > 0:
+                    vc_custom[f] = min(f * base, vc_custom.get(f, 0) + nf)
+            caps = [0 if f == 0 else max(0, min(f * base, vc_custom[f]) - carve) for f in custom_facl]
+            paper_caps = default_layer_caps(FACL, ctx['vc'], base, carve)
+            if sum(caps) > sum(paper_caps):
+                raise AssertionError(f'visual_shared total {sum(caps)} > paper {sum(paper_caps)}')
+            RETS['kv_caps'] = caps
+            target_layers = [j for j, f in enumerate(custom_facl) if f > 0]
+        else:
+            caps = default_layer_caps(FACL, ctx['vc'], base, carve)
+            target_layers = score_layers
+
+        st = RETS.setdefault('kv_stats', {})
+        st['n_prepare'] = st.get('n_prepare', 0) + 1
+        st['last_caps'] = caps
+
+        if nf <= 0 or not score_layers:
+            return
+
+        nv_scale = float(RETS.get('kv_nonvis_scale', DEFAULT_NONVIS_SCALE))
+        sink_k = int(RETS.get('kv_sink_tokens', DEFAULT_SINK_TOKENS))
+        shared_all = bool(RETS.get('kv_shared_all', DEFAULT_SHARED_ALL))
+        ids_all = RETS.get('kv_ids')
+        vtok_id = RETS.get('kv_vtok')
+        nonvis_mask = None
+        if ids_all is not None and vtok_id is not None and nv_scale != 1.0:
+            nonvis_mask = (ids_all[lv] != int(vtok_id))
+            st['n_nonvis_suppressed'] = st.get('n_nonvis_suppressed', 0) + int(nonvis_mask.sum())
+        sink_mask = (lv < sink_k) if sink_k > 0 else None
+        if sink_mask is not None and bool(sink_mask.any()):
+            st['n_sink_pinned'] = st.get('n_sink_pinned', 0) + int(sink_mask.sum())
+
+        if shared_all:
+            lv_s = sum(ruse[j][:, :nf].sum(0) for j in score_layers)
+            if nonvis_mask is not None:
+                lv_s = torch.where(nonvis_mask, lv_s * nv_scale, lv_s)
+            if sink_mask is not None and bool(sink_mask.any()):
+                lv_s = torch.where(sink_mask, lv_s.clamp(min=SINK_SCORE), lv_s)
+            shared_row = lv_s[None].expand(NKV, -1)
+            for j in target_layers:
+                ruse[j][:, :nf].copy_(shared_row)
+        else:
+            for j in target_layers:
+                sc = ruse[j][:, :nf]
+                if nonvis_mask is not None:
+                    sc = torch.where(nonvis_mask[None], sc * nv_scale, sc)
+                if sink_mask is not None and bool(sink_mask.any()):
+                    sc = torch.where(sink_mask[None], sc.clamp(min=SINK_SCORE), sc)
+                ruse[j][:, :nf].copy_(sc)
+
+    return prepare
+
+
 def clear_hooks(RETS):
     """Remove every kv hook so the patched loop equals the paper eviction."""
     for k in HOOK_KEYS:
@@ -299,7 +409,9 @@ def clear_hooks(RETS):
 
 
 def enable(RETS, algo, RETSC=None, tau=DEFAULT_TAU, cov_frac=DEFAULT_COV_FRAC,
-           ada_lo=DEFAULT_ADA_LO, ada_hi=DEFAULT_ADA_HI):
+           ada_lo=DEFAULT_ADA_LO, ada_hi=DEFAULT_ADA_HI,
+           nonvis_scale=DEFAULT_NONVIS_SCALE, sink_tokens=DEFAULT_SINK_TOKENS,
+           shared_all=DEFAULT_SHARED_ALL, facl=None, ids=None, vtok=None):
     """Install hooks for one algorithm. ``algo='base'`` clears them."""
     clear_hooks(RETS)
     if not algo or algo == 'base':
@@ -320,6 +432,25 @@ def enable(RETS, algo, RETSC=None, tau=DEFAULT_TAU, cov_frac=DEFAULT_COV_FRAC,
         RETS['kv_select'] = make_select_temporal(RETS)
     elif algo == 'ada_budget':
         RETS['kv_prepare'] = make_prepare_ada(RETS, RETSC)
+    elif algo == 'visual_shared':
+        if float(nonvis_scale) < 0:
+            raise ValueError(f'nonvis_scale must be >= 0, got {nonvis_scale}')
+        if int(sink_tokens) < 0:
+            raise ValueError(f'sink_tokens must be >= 0, got {sink_tokens}')
+        RETS['kv_nonvis_scale'] = float(nonvis_scale)
+        RETS['kv_sink_tokens'] = int(sink_tokens)
+        RETS['kv_shared_all'] = bool(shared_all)
+        RETS['kv_facl'] = list(facl) if facl is not None else None
+        RETS['kv_ids'] = ids
+        RETS['kv_vtok'] = vtok
+        RETS['kv_stats'].update(
+            nonvis_scale=float(nonvis_scale), sink_tokens=int(sink_tokens),
+            shared_all=bool(shared_all), facl=RETS['kv_facl'],
+            n_nonvis_suppressed=0, n_sink_pinned=0,
+        )
+        RETS['kv_prepare'] = make_prepare_visual_shared(RETS)
+        if shared_all:
+            RETS['kv_select'] = select_shared_head0
     return RETS['kv_stats']
 
 
@@ -667,6 +798,62 @@ def _self_check():
             C = old22[0]
             for o in old_a:
                 check('ada layer cap in [0.5C, 1.5C]', math.floor(0.5 * C) <= o <= math.ceil(1.5 * C), (o, C, old_a))
+
+        # visual_shared: non-visual suppression, sink pinning, cross-layer/head identity, custom FACL
+        check('parse_facl valid', parse_facl('2:3:1:0:0:0', 6, 6) == [2, 3, 1, 0, 0, 0])
+        for bad_spec in ('2:2:2', '2:3:2:0:0:0', '3:4:-1:0:0:0'):
+            threw = False
+            try:
+                parse_facl(bad_spec, 6, 6)
+            except ValueError:
+                threw = True
+            check(f'parse_facl rejects {bad_spec}', threw)
+
+        tot_tok = 600
+        syn_ids = torch.full((tot_tok,), 99, dtype=torch.long)
+        syn_ids[:4] = 1         # prompt header sinks
+        syn_ids[4::5] = 2       # repeated mid-stream non-visual markers (20%)
+        enable(SUB.RETS, 'visual_shared', SUB.RETSC, nonvis_scale=0.0, sink_tokens=12, shared_all=True, ids=syn_ids, vtok=99)
+        cv_eq, lay_veq, st_veq = run(ns1['stream157'], ns1, seed=0, facl=(2, 2))
+        old_veq = [d['old'] for d in lay_veq]
+        check('visual_shared [2,2] exact per-layer size', old_veq == old22, (old_veq, old22))
+        check('visual_shared [2,2] budget', st_veq['over_base_max'] <= 0, st_veq['over_base_max'])
+        check('visual_shared [2,2] finite', _finite(cv_eq.layers[0].keys) and _finite(cv_eq.layers[1].keys))
+        check('visual_shared suppressed nonvis', SUB.RETS['kv_stats']['n_nonvis_suppressed'] > 0)
+        check('visual_shared pinned sinks', SUB.RETS['kv_stats']['n_sink_pinned'] >= 4)
+
+        # Direct hook unit test: pins pos<2 even with u=0, suppresses non-vis even with u=100, shares across layers/heads
+        RETS_t = {}
+        ids_t = torch.tensor([1, 1, 99, 2, 99, 2, 99, 99], dtype=torch.long)
+        enable(RETS_t, 'visual_shared', nonvis_scale=0.0, sink_tokens=2, shared_all=True, ids=ids_t, vtok=99)
+        r0 = torch.tensor([[0.0, 0.0, 1.0, 50.0, 2.0, 80.0, 3.0, 4.0],
+                           [0.0, 0.0, 4.0, 50.0, 1.0, 80.0, 2.0, 3.0]])
+        r1 = torch.tensor([[0.0, 0.0, 2.0, 50.0, 1.0, 80.0, 5.0, 1.0],
+                           [0.0, 0.0, 0.0, 50.0, 0.0, 80.0, 5.0, 1.0]])
+        lv_t = torch.arange(8, dtype=torch.long)
+        RETS_t['kv_prepare'](dict(FACL=[2, 2], ruse=[r0, r1], lv=lv_t, nf=8, NKV=2, base=10, carve=0, vc={2: 8}))
+        check('visual_shared layers/heads identical leaving scores',
+              torch.equal(r0[0], r0[1]) and torch.equal(r0, r1))
+        ki_t = RETS_t['kv_select'](r0, lv_t[None].expand(2, -1), 4)
+        kept_set = set(ki_t[0].tolist())
+        check('visual_shared keeps sinks 0,1 and drops high-u nonvis 3,5',
+              {0, 1}.issubset(kept_set) and 3 not in kept_set and 5 not in kept_set, kept_set)
+        check('visual_shared picks highest summed visual 6 (sum=15) & 7 (sum=9)',
+              kept_set == {0, 1, 6, 7}, kept_set)
+
+        # Asymmetric FACL [3, 1] preserves exact total budget (sum == sum([2, 2]))
+        enable(SUB.RETS, 'visual_shared', SUB.RETSC, nonvis_scale=0.0, sink_tokens=4, shared_all=True, facl=[3, 1], ids=syn_ids, vtok=99)
+        cv_as, lay_vas, st_vas = run(ns1['stream157'], ns1, seed=0, facl=(2, 2))
+        old_vas = [d['old'] for d in lay_vas]
+        check('visual_shared [3,1] total <= paper', sum(old_vas) <= sum(old22), (old_vas, old22))
+        check('visual_shared [3,1] allocates more to layer 0 than layer 1', old_vas[0] > old_vas[1], old_vas)
+        check('visual_shared [3,1] budget', st_vas['over_base_max'] <= 0, st_vas['over_base_max'])
+
+        # Per-head ablation (shared_all=False)
+        enable(SUB.RETS, 'visual_shared', SUB.RETSC, nonvis_scale=0.0, sink_tokens=4, shared_all=False, ids=syn_ids, vtok=99)
+        cv_ph, lay_vph, st_vph = run(ns1['stream157'], ns1, seed=0, facl=(2, 2))
+        check('visual_shared per-head exact per-layer size', [d['old'] for d in lay_vph] == old22)
+        check('visual_shared per-head budget', st_vph['over_base_max'] <= 0)
     finally:
         SUB.RETS.clear()
         SUB.RETS.update(saved)
