@@ -1,0 +1,86 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<07:50,  1.61it/s]Loading weights:   3%|▎         | 25/760 [00:00<00:15, 46.23it/s]Loading weights:   5%|▌         | 41/760 [00:00<00:10, 69.98it/s]Loading weights:   7%|▋         | 56/760 [00:00<00:08, 87.75it/s]Loading weights:  11%|█         | 80/760 [00:01<00:05, 121.54it/s]Loading weights:  13%|█▎        | 98/760 [00:01<00:04, 133.85it/s]Loading weights:  16%|█▌        | 119/760 [00:01<00:04, 149.49it/s]Loading weights:  18%|█▊        | 137/760 [00:01<00:04, 154.77it/s]Loading weights:  20%|██        | 155/760 [00:01<00:04, 147.83it/s]Loading weights:  23%|██▎       | 174/760 [00:01<00:03, 158.11it/s]Loading weights:  26%|██▌       | 199/760 [00:01<00:03, 181.16it/s]Loading weights:  29%|██▉       | 219/760 [00:01<00:03, 175.58it/s]Loading weights:  31%|███▏      | 239/760 [00:01<00:02, 174.61it/s]Loading weights:  34%|███▍      | 257/760 [00:02<00:02, 170.30it/s]Loading weights:  37%|███▋      | 278/760 [00:02<00:02, 173.76it/s]Loading weights:  39%|███▉      | 296/760 [00:02<00:02, 170.25it/s]Loading weights:  41%|████▏     | 314/760 [00:02<00:02, 160.12it/s]Loading weights:  45%|████▍     | 341/760 [00:02<00:02, 185.65it/s]Loading weights:  47%|████▋     | 360/760 [00:02<00:02, 176.63it/s]Loading weights:  50%|█████     | 380/760 [00:02<00:02, 180.05it/s]Loading weights:  52%|█████▎    | 399/760 [00:02<00:02, 175.39it/s]Loading weights:  55%|█████▍    | 417/760 [00:02<00:01, 172.30it/s]Loading weights:  69%|██████▉   | 524/760 [00:03<00:00, 418.28it/s]Loading weights:  96%|█████████▋| 733/760 [00:03<00:00, 887.51it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 237.83it/s]
+videos ['QB7FoIpx8os', 'S8vPx-u9p_A', 'NzCO0G8AGLU']
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+[h264 @ 0x55ecb1599780] mmco: unref short failure
+Token indices sequence length is longer than the specified maximum sequence length for this model (720545 > 262144). Running this sequence through the model will result in indexing errors
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:1515: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+CHECK {"stream150_base_eq_stream100": true, "other_self_eq_base": "17/17", "other_shift_eq_base": "16/17", "other_shift_maxdiff": 0.125, "C_zero_bias_eq_base": "17/17", "pass": true, "content_control_ok": false}
+QB7FoIpx8os chunks 5867 q 17 sec {'prep': 121.0, 'stream_base': 436.7, 'stream_Brand': 428.4, 'stream_Brec': 415.8, 'stream_DSorig': 606.2} total 2479.5 right_o0 {'Q': 3, 'base': 10, 'Brand': 9, 'Brec': 9, 'DSorig': 9}
+S8vPx-u9p_A chunks 4243 q 17 sec {'prep': 77.5, 'stream_base': 326.6, 'stream_Brand': 326.0, 'stream_Brec': 327.4, 'stream_DSorig': 488.5} total 1573.4 right_o0 {'Q': 6, 'base': 10, 'Brand': 10, 'Brec': 10, 'DSorig': 9, 'other': 8}
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+[h264 @ 0x55ecfbed4700] mmco: unref short failure
+NzCO0G8AGLU chunks 2416 q 14 sec {'prep': 40.0, 'stream_base': 184.6, 'stream_Brand': 174.3, 'stream_Brec': 176.3, 'stream_DSorig': 258.2} total 854.7 right_o0 {'Q': 2, 'base': 10, 'Brand': 5, 'Brec': 2, 'DSorig': 7, 'other': 8}
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+[h264 @ 0x55ecfc2d1dc0] mmco: unref short failure
+QB7FoIpx8os other read via re-stream, donor S8vPx-u9p_A base re-stream equal 17 / 17
+ALL_DONE161
