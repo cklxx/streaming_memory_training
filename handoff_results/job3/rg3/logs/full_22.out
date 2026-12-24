@@ -1,0 +1,111 @@
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 690/2076 [00:00<00:00, 6898.21it/s]Loading weights:  66%|██████▋   | 1380/2076 [00:00<00:00, 6703.28it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 7377.60it/s]
+layers 42 own_g [5, 11, 17, 23] readers {5: [5], 11: [11], 17: [17], 23: [23, 29, 35, 41]} n own_s 20 SW 512 NH 8 PAD 0 LET [236776, 236799, 236780, 236796, 236788] PRE [2, 105, 2364, 107]
+P0 4 hide sets {'h5': [5], 'h11': [11], 'h17': [17], 'h23': [23, 29, 35, 41], 'h23self': [23], 'hlate': [29, 35, 41], 'hall': [5, 11, 17, 23, 29, 35, 41]}
+bench lvbench videos 4 questions 63 gpu NVIDIA H20 M 8192 streams ['ours', 'rand']
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+[h264 @ 0x55c52cfe7140] mmco: unref short failure
+CHECK {"ids_equal": true, "mine": [24.3647, 28.2695, 24.5326, 23.307], "hf": [24.5, 28.25, 24.5, 23.5], "max_abs_diff": 0.193, "argmax_equal": true, "hf_top2_gap": 3.75, "A_stream_matches_hf": true, "hf_top5": ["B", "C", "A", "D", "None"], "B_unlimited_eq_full": true, "small_budget": {"n_evict": 20, "kv_len": [2048, 2048, 2048, 2048], "store": [1069, 1069, 1069, 1069], "positions": 2403, "age_med": [22.0, 22.0, 23.0, 23.0], "letters": [24.855, 28.4042, 24.6149, 23.833]}, "C_hide_empty_eq": true, "D_self_donor_eq": true, "D_other_letters": [22.6888, 27.1089, 23.4542, 21.8476], "D_other_changes": true, "D_swap_store_is_donor": true, "D_swap_outside_same": true, "D_restored_exact": true, "E_att_plain": {"5": 0.371094, "11": 0.425781, "17": 0.237305, "23": 0.102539, "29": 0.204102, "35": 0.186523, "41": 0.228516}, "E_att_hidden": {"h5": {"5": 0.0, "11": 0.378906, "17": 0.223633, "23": 0.102051, "29": 0.238281, "35": 0.175781, "41": 0.209961}, "h11": {"5": 0.371094, "11": 0.0, "17": 0.219727, "23": 0.101562, "29": 0.186523, "35": 0.185547, "41": 0.238281}, "h17": {"5": 0.371094, "11": 0.425781, "17": 0.0, "23": 0.132812, "29": 0.209961, "35": 0.200195, "41": 0.225586}, "h23": {"5": 0.371094, "11": 0.425781, "17": 0.237305, "23": 0.0, "29": 0.0, "35": 0.0, "41": 0.0}, "h23self": {"5": 0.371094, "11": 0.425781, "17": 0.237305, "23": 0.0, "29": 0.314453, "35": 0.189453, "41": 0.15918}, "hlate": {"5": 0.371094, "11": 0.425781, "17": 0.237305, "23": 0.102539, "29": 0.0, "35": 0.0, "41": 0.0}, "hall": {"5": 0.0, "11": 0.0, "17": 0.0, "23": 0.0, "29": 0.0, "35": 0.0, "41": 0.0}}, "E_hide_exact": true, "E_hide_all": [22.0221, 26.7704, 22.5268, 21.1172], "E_hide_changes": true, "E_each_hide_differs": {"h5": true, "h11": true, "h17": true, "h23": true, "h23self": true, "hlate": true, "hall": true}, "D_after_reads_eq": true, "E_removed": [21.6699, 26.5606, 22.2499, 20.8619], "E_hide_vs_removed_maxdiff": 0.3522, "E_removed_vs_plain_maxdiff": 3.1851, "F_age_unlimited_eq_full": true, "small_budget_age": {"n_evict": 20, "kv_len": [2048, 2048, 2048, 2048], "store": [1069, 1069, 1069, 1069], "positions": 2403, "age_med": [22.0, 22.0, 23.0, 23.0], "letters": [24.6149, 28.4299, 24.696, 23.7401]}, "F_shared_unlimited_eq_full": true, "small_budget_shared": {"n_evict": 20, "kv_len": [2048, 2048, 2048, 2048], "store": [1069, 1069, 1069, 1069], "positions": 2403, "age_med": [23.0, 23.0, 23.0, 23.0], "letters": [24.855, 28.4299, 24.696, 23.6461]}, "G_first2": {"n_evict": 48, "kv_len": [2093, 2093, 979, 979], "store": [1114, 1114, 0, 0], "positions": 2403, "age_med": [22.0, 22.0, null, null], "letters": [22.9522, 27.6501, 23.5026, 22.5812], "kv_sum": 6144, "kv_sum_uniform": 6144, "tokens_left_window": 1424, "ok": true}, "G_mid2": {"n_evict": 48, "kv_len": [979, 2093, 2093, 979], "store": [0, 1114, 1114, 0], "positions": 2403, "age_med": [null, 22.0, 23.0, null], "letters": [22.6888, 26.7704, 22.9522, 21.18], "kv_sum": 6144, "kv_sum_uniform": 6144, "tokens_left_window": 1424, "ok": true}, "pass": true}
+CHECK_READ {"ours": {"unlimited_eq_full": true, "ochk_ok": true, "probe_eq": true, "content_prefix_ok": true, "zero_bias_eq": true, "uniform_eq": true, "inf_bias_eq_hidden": true, "onehot_cols_ok": true, "bias_effect_maxdiff": 0.00244, "bias_moves_weights": 0.32812, "bias_effect_ok": true, "random_bias_changes_letters": true, "cache_unchanged": true, "ok": true}, "rand": {"unlimited_eq_full": true, "ochk_ok": true, "probe_eq": true, "content_prefix_ok": true, "zero_bias_eq": true, "uniform_eq": true, "inf_bias_eq_hidden": true, "onehot_cols_ok": true, "bias_effect_maxdiff": 0.00188, "bias_moves_weights": 0.35547, "bias_effect_ok": true, "random_bias_changes_letters": true, "cache_unchanged": true, "ok": true}, "pass": true}
+EpMLAQbSYAw frames 6797 q 12 sec {'prep': 90.9, 'stream_ours': 365.0, 'two_pass_ours': 14.1, 'stream_rand': 382.4, 'two_pass_rand': 14.2} total 902.2 gb 22.5 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 2, 'ours': 7, 'ours.other': 4, 'ours.raw': 5, 'ours.raw_nogate': 4, 'ours.sub': 6, 'ours.sub_ts': 6, 'rand': 6, 'rand.other': 6, 'rand.raw': 6, 'rand.raw_nogate': 6, 'rand.sub': 5, 'rand.sub_ts': 5}
+TJR1oYDDTwg frames 2548 q 18 sec {'prep': 37.8, 'stream_ours': 134.6, 'two_pass_ours': 23.0, 'stream_rand': 133.7, 'two_pass_rand': 20.5} total 360.9 gb 21.0 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 3, 'ours': 8, 'ours.other': 8, 'ours.raw': 9, 'ours.raw_nogate': 8, 'ours.sub': 8, 'ours.sub_ts': 7, 'rand': 6, 'rand.other': 5, 'rand.raw': 6, 'rand.raw_nogate': 6, 'rand.sub': 6, 'rand.sub_ts': 6}
+idZkam9zqAs frames 5379 q 18 sec {'prep': 114.3, 'stream_ours': 286.5, 'two_pass_ours': 21.6, 'stream_rand': 301.0, 'two_pass_rand': 24.2} total 759.2 gb 21.9 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 4, 'ours': 8, 'ours.other': 9, 'ours.raw': 9, 'ours.raw_nogate': 8, 'ours.sub': 9, 'ours.sub_ts': 9, 'rand': 9, 'rand.other': 9, 'rand.raw': 9, 'rand.raw_nogate': 9, 'rand.sub': 8, 'rand.sub_ts': 8}
+wgBlACG927Y frames 2331 q 15 sec {'prep': 31.6, 'stream_ours': 128.7, 'two_pass_ours': 18.2, 'stream_rand': 128.5, 'two_pass_rand': 17.7} total 334.6 gb 20.9 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 4, 'ours': 7, 'ours.other': 6, 'ours.raw': 8, 'ours.raw_nogate': 6, 'ours.sub': 8, 'ours.sub_ts': 8, 'rand': 5, 'rand.other': 6, 'rand.raw': 6, 'rand.raw_nogate': 7, 'rand.sub': 6, 'rand.sub_ts': 6}
+ALL_DONE_GEMMA3R

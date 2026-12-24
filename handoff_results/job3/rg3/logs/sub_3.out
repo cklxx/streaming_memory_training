@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  41%|████      | 856/2076 [00:00<00:00, 8537.66it/s]Loading weights:  82%|████████▏ | 1710/2076 [00:00<00:00, 8253.47it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8286.57it/s]
+layers 42 own_g [5, 11, 17, 23] readers {5: [5], 11: [11], 17: [17], 23: [23, 29, 35, 41]} n own_s 20 SW 512 NH 8 PAD 0 LET [236776, 236799, 236780, 236796, 236788] PRE [2, 105, 2364, 107]
+P0 4 hide sets {'h5': [5], 'h11': [11], 'h17': [17], 'h23': [23, 29, 35, 41], 'h23self': [23], 'hlate': [29, 35, 41], 'hall': [5, 11, 17, 23, 29, 35, 41]}
+bench lvbench videos 4 questions 68 gpu NVIDIA H20 M 8192 streams ['ours', 'rand']
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+[h264 @ 0x55b3a161de00] mmco: unref short failure
+CHECK {"ids_equal": true, "mine": [27.2435, 26.9199, 25.6544, 25.16], "hf": [27.25, 27.125, 25.5, 25.125], "max_abs_diff": 0.2051, "argmax_equal": true, "hf_top2_gap": 0.125, "A_stream_matches_hf": true, "hf_top5": ["A", "B", "C", "D", "The"], "B_unlimited_eq_full": true, "small_budget": {"n_evict": 20, "kv_len": [2048, 2048, 2048, 2048], "store": [1069, 1069, 1069, 1069], "positions": 2403, "age_med": [23.0, 23.0, 24.0, 24.0], "letters": [27.2435, 26.9682, 25.5868, 25.16]}, "C_hide_empty_eq": true, "D_self_donor_eq": true, "D_other_letters": [25.7869, 25.7869, 24.3647, 24.4492], "D_other_changes": true, "D_swap_store_is_donor": true, "D_swap_outside_same": true, "D_restored_exact": true, "E_att_plain": {"5": 0.324219, "11": 0.511719, "17": 0.186523, "23": 0.145508, "29": 0.195312, "35": 0.164062, "41": 0.129883}, "E_att_hidden": {"h5": {"5": 0.0, "11": 0.5, "17": 0.201172, "23": 0.15625, "29": 0.213867, "35": 0.143555, "41": 0.136719}, "h11": {"5": 0.324219, "11": 0.0, "17": 0.225586, "23": 0.152344, "29": 0.207031, "35": 0.171875, "41": 0.140625}, "h17": {"5": 0.324219, "11": 0.511719, "17": 0.0, "23": 0.157227, "29": 0.182617, "35": 0.162109, "41": 0.158203}, "h23": {"5": 0.324219, "11": 0.511719, "17": 0.186523, "23": 0.0, "29": 0.0, "35": 0.0, "41": 0.0}, "h23self": {"5": 0.324219, "11": 0.511719, "17": 0.186523, "23": 0.0, "29": 0.263672, "35": 0.160156, "41": 0.097168}, "hlate": {"5": 0.324219, "11": 0.511719, "17": 0.186523, "23": 0.145508, "29": 0.0, "35": 0.0, "41": 0.0}, "hall": {"5": 0.0, "11": 0.0, "17": 0.0, "23": 0.0, "29": 0.0, "35": 0.0, "41": 0.0}}, "E_hide_exact": true, "E_hide_all": [27.4136, 25.5181, 23.833, 24.1042], "E_hide_changes": true, "E_each_hide_differs": {"h5": true, "h11": true, "h17": true, "h23": true, "h23self": true, "hlate": true, "hall": true}, "D_after_reads_eq": true, "E_removed": [27.287, 25.5181, 23.7401, 24.015], "E_hide_vs_removed_maxdiff": 0.1266, "E_removed_vs_plain_maxdiff": 1.8467, "F_age_unlimited_eq_full": true, "small_budget_age": {"n_evict": 20, "kv_len": [2048, 2048, 2048, 2048], "store": [1069, 1069, 1069, 1069], "positions": 2403, "age_med": [23.0, 23.0, 24.0, 24.0], "letters": [27.1993, 26.9682, 25.5181, 25.0096]}, "F_shared_unlimited_eq_full": true, "small_budget_shared": {"n_evict": 20, "kv_len": [2048, 2048, 2048, 2048], "store": [1069, 1069, 1069, 1069], "positions": 2403, "age_med": [24.0, 24.0, 24.0, 24.0], "letters": [27.1993, 27.0158, 25.5181, 25.0854]}, "G_first2": {"n_evict": 48, "kv_len": [2093, 2093, 979, 979], "store": [1114, 1114, 0, 0], "positions": 2403, "age_med": [23.0, 23.0, null, null], "letters": [27.4136, 26.1018, 25.0854, 24.855], "kv_sum": 6144, "kv_sum_uniform": 6144, "tokens_left_window": 1424, "ok": true}, "G_mid2": {"n_evict": 48, "kv_len": [979, 2093, 2093, 979], "store": [0, 1114, 1114, 0], "positions": 2403, "age_med": [null, 23.0, 24.0, null], "letters": [26.9199, 26.667, 25.2337, 24.7761], "kv_sum": 6144, "kv_sum_uniform": 6144, "tokens_left_window": 1424, "ok": true}, "pass": true}
+CHECK_READ {"ours": {"unlimited_eq_full": true, "ochk_ok": true, "probe_eq": true, "content_prefix_ok": true, "zero_bias_eq": true, "uniform_eq": true, "inf_bias_eq_hidden": true, "onehot_cols_ok": true, "bias_effect_maxdiff": 0.00249, "bias_moves_weights": 0.36328, "bias_effect_ok": true, "random_bias_changes_letters": true, "cache_unchanged": true, "ok": true}, "rand": {"unlimited_eq_full": true, "ochk_ok": true, "probe_eq": true, "content_prefix_ok": true, "zero_bias_eq": true, "uniform_eq": true, "inf_bias_eq_hidden": true, "onehot_cols_ok": true, "bias_effect_maxdiff": 0.00241, "bias_moves_weights": 0.29492, "bias_effect_ok": true, "random_bias_changes_letters": true, "cache_unchanged": true, "ok": true}, "pass": true}
+pXD3txG2bVQ frames 3205 q 18 sec {'prep': 45.0, 'stream_ours': 189.4, 'two_pass_ours': 21.9, 'stream_rand': 197.1, 'two_pass_rand': 23.1} total 520.0 gb 21.3 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 2, 'ours': 5, 'ours.other': 6, 'ours.raw': 6, 'ours.raw_nogate': 7, 'ours.sub': 5, 'ours.sub_ts': 5, 'rand': 7, 'rand.other': 7, 'rand.raw': 7, 'rand.raw_nogate': 7, 'rand.sub': 7, 'rand.sub_ts': 7}
+TJR1oYDDTwg frames 2548 q 18 sec {'prep': 37.3, 'stream_ours': 154.0, 'two_pass_ours': 25.7, 'stream_rand': 155.3, 'two_pass_rand': 24.5} total 409.8 gb 21.0 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 3, 'ours': 8, 'ours.other': 8, 'ours.raw': 9, 'ours.raw_nogate': 8, 'ours.sub': 8, 'ours.sub_ts': 7, 'rand': 6, 'rand.other': 5, 'rand.raw': 6, 'rand.raw_nogate': 6, 'rand.sub': 6, 'rand.sub_ts': 6}
+S8vPx-u9p_A frames 4243 q 17 sec {'prep': 52.6, 'stream_ours': 258.0, 'two_pass_ours': 21.7, 'stream_rand': 229.6, 'two_pass_rand': 31.0} total 604.6 gb 21.5 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 4, 'ours': 5, 'ours.other': 8, 'ours.raw': 8, 'ours.raw_nogate': 8, 'ours.sub': 9, 'ours.sub_ts': 9, 'rand': 7, 'rand.other': 7, 'rand.raw': 7, 'rand.raw_nogate': 9, 'rand.sub': 7, 'rand.sub_ts': 7}
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+[h264 @ 0x55b3a26e7340] mmco: unref short failure
+gbDR39yIs3Y frames 1825 q 15 sec {'prep': 24.1, 'stream_ours': 112.5, 'two_pass_ours': 19.5, 'stream_rand': 112.9, 'two_pass_rand': 19.4} total 299.1 gb 20.7 kv {'ours': 8192, 'rand': 8192} donor None right_o0 {'Q': 3, 'ours': 9, 'ours.other': 10, 'ours.raw': 10, 'ours.raw_nogate': 10, 'ours.sub': 9, 'ours.sub_ts': 9, 'rand': 6, 'rand.other': 6, 'rand.raw': 6, 'rand.raw_nogate': 6, 'rand.sub': 6, 'rand.sub_ts': 7}
+ALL_DONE_GEMMA3R
