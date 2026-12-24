@@ -1,0 +1,77 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:32,  3.57it/s]Loading weights:   0%|          | 2/760 [00:00<03:57,  3.19it/s]Loading weights:   3%|▎         | 23/760 [00:00<00:15, 46.31it/s]Loading weights:   5%|▌         | 41/760 [00:00<00:09, 75.67it/s]Loading weights:   7%|▋         | 54/760 [00:00<00:07, 88.39it/s]Loading weights:  11%|█         | 80/760 [00:01<00:05, 127.72it/s]Loading weights:  13%|█▎        | 96/760 [00:01<00:05, 131.97it/s]Loading weights:  16%|█▌        | 119/760 [00:01<00:04, 151.80it/s]Loading weights:  18%|█▊        | 136/760 [00:01<00:04, 153.89it/s]Loading weights:  20%|██        | 153/760 [00:01<00:04, 149.63it/s]Loading weights:  23%|██▎       | 174/760 [00:01<00:03, 158.43it/s]Loading weights:  26%|██▌       | 199/760 [00:01<00:03, 181.87it/s]Loading weights:  29%|██▊       | 218/760 [00:01<00:03, 174.05it/s]Loading weights:  31%|███▏      | 239/760 [00:01<00:02, 176.19it/s]Loading weights:  34%|███▍      | 257/760 [00:02<00:02, 172.59it/s]Loading weights:  37%|███▋      | 278/760 [00:02<00:02, 177.34it/s]Loading weights:  39%|███▉      | 296/760 [00:02<00:02, 173.83it/s]Loading weights:  41%|████▏     | 314/760 [00:02<00:02, 164.47it/s]Loading weights:  45%|████▍     | 341/760 [00:02<00:02, 190.10it/s]Loading weights:  48%|████▊     | 361/760 [00:02<00:02, 175.52it/s]Loading weights:  51%|█████     | 384/760 [00:02<00:02, 185.67it/s]Loading weights:  53%|█████▎    | 403/760 [00:02<00:01, 183.57it/s]Loading weights:  56%|█████▌    | 422/760 [00:02<00:01, 173.59it/s]Loading weights:  79%|███████▉  | 601/760 [00:03<00:00, 605.47it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 238.72it/s]
+videos ['t-RtDI2RWQs', 'LLSJrEgOOtw', '2zkJFv-ro4A'] mode seq gpu NVIDIA H20
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+[h264 @ 0x55e78617b3c0] mmco: unref short failure
+Token indices sequence length is longer than the specified maximum sequence length for this model (637274 > 262144). Running this sequence through the model will result in indexing errors
+t-RtDI2RWQs chunks 5190 q 26 mode seq sec {'prep': 103.3, 'streams_seq': 1924.5} right_o0 {'Q': 13, 'base': 15, 'sal': 13, 'shuf': 16, 'top': 14, 'rand25': 14}
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+LLSJrEgOOtw chunks 3664 q 11 mode seq sec {'prep': 67.3, 'streams_seq': 1356.4} right_o0 {'Q': 2, 'base': 6, 'sal': 6, 'shuf': 7, 'top': 6, 'rand25': 5}
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+[h264 @ 0x55e7c504a8c0] mmco: unref short failure
+2zkJFv-ro4A chunks 2170 q 11 mode seq sec {'prep': 34.9, 'streams_seq': 817.6} right_o0 {'Q': 2, 'base': 4, 'sal': 4, 'shuf': 5, 'top': 3, 'rand25': 3}
+ALL_DONE173

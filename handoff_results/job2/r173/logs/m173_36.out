@@ -1,0 +1,32 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:43,  3.40it/s]Loading weights:   0%|          | 2/760 [00:00<04:12,  3.00it/s]Loading weights:   3%|▎         | 25/760 [00:00<00:15, 48.35it/s]Loading weights:   6%|▌         | 42/760 [00:00<00:09, 74.21it/s]Loading weights:   8%|▊         | 62/760 [00:00<00:06, 101.42it/s]Loading weights:  11%|█         | 81/760 [00:01<00:05, 118.94it/s]Loading weights:  13%|█▎        | 99/760 [00:01<00:05, 130.48it/s]Loading weights:  16%|█▌        | 120/760 [00:01<00:04, 140.97it/s]Loading weights:  19%|█▉        | 147/760 [00:01<00:03, 167.52it/s]Loading weights:  22%|██▏       | 166/760 [00:01<00:03, 171.20it/s]Loading weights:  24%|██▍       | 185/760 [00:01<00:03, 175.71it/s]Loading weights:  27%|██▋       | 204/760 [00:01<00:03, 168.06it/s]Loading weights:  30%|██▉       | 225/760 [00:01<00:03, 174.78it/s]Loading weights:  32%|███▏      | 243/760 [00:01<00:03, 171.77it/s]Loading weights:  34%|███▍      | 261/760 [00:02<00:03, 162.46it/s]Loading weights:  38%|███▊      | 288/760 [00:02<00:02, 188.02it/s]Loading weights:  41%|████      | 308/760 [00:02<00:02, 171.50it/s]Loading weights:  43%|████▎     | 328/760 [00:02<00:02, 177.57it/s]Loading weights:  46%|████▌     | 347/760 [00:02<00:02, 157.55it/s]Loading weights:  48%|████▊     | 365/760 [00:02<00:02, 159.32it/s]Loading weights:  51%|█████     | 385/760 [00:02<00:02, 166.91it/s]Loading weights:  53%|█████▎    | 406/760 [00:02<00:02, 173.68it/s]Loading weights:  56%|█████▌    | 424/760 [00:03<00:02, 167.62it/s]Loading weights:  79%|███████▉  | 601/760 [00:03<00:00, 599.11it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 232.26it/s]
+videos ['QgWRyDV9Ozs', 'tKIFQI9cH2c'] mode seq gpu NVIDIA H20
+Token indices sequence length is longer than the specified maximum sequence length for this model (584384 > 262144). Running this sequence through the model will result in indexing errors
+QgWRyDV9Ozs chunks 4760 q 15 mode seq sec {'prep': 110.5, 'streams_seq': 1799.8} right_o0 {'Q': 6, 'base': 7, 'sal': 6, 'shuf': 6, 'top': 7, 'rand25': 5}
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+[h264 @ 0x55d990a78a80] mmco: unref short failure
+tKIFQI9cH2c chunks 4387 q 14 mode seq sec {'prep': 79.3, 'streams_seq': 1649.1} right_o0 {'Q': 4, 'base': 4, 'sal': 4, 'shuf': 4, 'top': 4, 'rand25': 4}
+ALL_DONE173

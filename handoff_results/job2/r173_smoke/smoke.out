@@ -1,0 +1,51 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<07:55,  1.60it/s]Loading weights:   3%|▎         | 22/760 [00:00<00:18, 39.74it/s]Loading weights:   5%|▌         | 41/760 [00:00<00:10, 69.37it/s]Loading weights:   7%|▋         | 56/760 [00:00<00:08, 85.51it/s]Loading weights:  10%|█         | 79/760 [00:01<00:05, 119.78it/s]Loading weights:  13%|█▎        | 97/760 [00:01<00:05, 115.96it/s]Loading weights:  16%|█▌        | 118/760 [00:01<00:04, 133.16it/s]Loading weights:  18%|█▊        | 135/760 [00:01<00:04, 133.02it/s]Loading weights:  20%|██        | 152/760 [00:01<00:04, 137.39it/s]Loading weights:  23%|██▎       | 172/760 [00:01<00:03, 149.71it/s]Loading weights:  25%|██▍       | 189/760 [00:01<00:04, 136.31it/s]Loading weights:  27%|██▋       | 204/760 [00:01<00:04, 138.62it/s]Loading weights:  29%|██▉       | 220/760 [00:02<00:03, 139.22it/s]Loading weights:  31%|███▏      | 239/760 [00:02<00:03, 143.84it/s]Loading weights:  33%|███▎      | 254/760 [00:02<00:03, 142.13it/s]Loading weights:  35%|███▌      | 269/760 [00:02<00:03, 136.24it/s]Loading weights:  37%|███▋      | 283/760 [00:02<00:03, 135.01it/s]Loading weights:  40%|███▉      | 302/760 [00:02<00:03, 145.47it/s]Loading weights:  42%|████▏     | 317/760 [00:02<00:03, 131.31it/s]Loading weights:  44%|████▎     | 332/760 [00:02<00:03, 135.29it/s]Loading weights:  47%|████▋     | 355/760 [00:02<00:02, 154.43it/s]Loading weights:  49%|████▉     | 371/760 [00:03<00:02, 139.01it/s]Loading weights:  52%|█████▏    | 394/760 [00:03<00:02, 161.63it/s]Loading weights:  54%|█████▍    | 411/760 [00:03<00:02, 160.81it/s]Loading weights:  56%|█████▋    | 428/760 [00:03<00:02, 138.07it/s]Loading weights:  79%|███████▉  | 599/760 [00:03<00:00, 526.05it/s]Loading weights:  98%|█████████▊| 743/760 [00:03<00:00, 763.65it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 203.71it/s]
+videos ['iA_69g87Ilw'] mode smoke gpu NVIDIA H20
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+[h264 @ 0x560e9cd8d200] mmco: unref short failure
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:1515: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+CHECK {"weight_mean_dev": 2.384185791015625e-07, "over_base_max": 0, "seq_base_eq_stream100": true, "sal_one_score_maxrel": 3.691069139222236e-07, "sal_one_tokens_vs_base": 0.9866555462885738, "sal_one_answers_eq_base": "14/14", "pass": true, "sal_weights_eq_m172": true, "batch_answers_eq_seq": 0.9892857142857143, "batch_tokens_vs_seq_min": 0.9715214067278287, "batch_letter_maxdiff": 0.375, "batch_speedup": 2.17, "BATCH_OK": false, "gb_peak": 21.3}
+iA_69g87Ilw chunks 1809 q 14 mode seq sec {'prep': 29.8, 'streams_seq': 698.1, 'streams_batch': 321.0} right_o0 {'Q': 3, 'base': 9, 'sal': 9, 'shuf': 9, 'top': 9, 'rand25': 8}
+ALL_DONE173

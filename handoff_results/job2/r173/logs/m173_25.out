@@ -1,0 +1,67 @@
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<07:44,  1.63it/s]Loading weights:   3%|▎         | 24/760 [00:00<00:16, 44.79it/s]Loading weights:   5%|▌         | 41/760 [00:00<00:10, 71.14it/s]Loading weights:   7%|▋         | 56/760 [00:00<00:07, 88.73it/s]Loading weights:  11%|█         | 80/760 [00:01<00:05, 122.42it/s]Loading weights:  13%|█▎        | 98/760 [00:01<00:04, 134.87it/s]Loading weights:  16%|█▌        | 119/760 [00:01<00:04, 151.11it/s]Loading weights:  18%|█▊        | 137/760 [00:01<00:03, 156.05it/s]Loading weights:  20%|██        | 155/760 [00:01<00:04, 149.20it/s]Loading weights:  23%|██▎       | 174/760 [00:01<00:03, 157.25it/s]Loading weights:  26%|██▌       | 196/760 [00:01<00:03, 172.99it/s]Loading weights:  28%|██▊       | 215/760 [00:01<00:03, 165.52it/s]Loading weights:  31%|███▏      | 238/760 [00:01<00:02, 182.81it/s]Loading weights:  34%|███▍      | 257/760 [00:02<00:02, 172.14it/s]Loading weights:  36%|███▌      | 275/760 [00:02<00:02, 173.05it/s]Loading weights:  39%|███▊      | 293/760 [00:02<00:02, 168.38it/s]Loading weights:  41%|████      | 311/760 [00:02<00:02, 168.11it/s]Loading weights:  44%|████▎     | 332/760 [00:02<00:02, 175.07it/s]Loading weights:  46%|████▋     | 352/760 [00:02<00:02, 180.38it/s]Loading weights:  49%|████▉     | 371/760 [00:02<00:02, 173.95it/s]Loading weights:  52%|█████▏    | 395/760 [00:02<00:01, 191.03it/s]Loading weights:  55%|█████▍    | 415/760 [00:02<00:01, 178.67it/s]Loading weights:  65%|██████▍   | 493/760 [00:03<00:00, 340.87it/s]Loading weights:  89%|████████▉ | 680/760 [00:03<00:00, 740.01it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 237.70it/s]
+videos ['idZkam9zqAs', 'vaL_vSdZKZo', '1FsiZgGZU70'] mode seq gpu NVIDIA H20
+Token indices sequence length is longer than the specified maximum sequence length for this model (660521 > 262144). Running this sequence through the model will result in indexing errors
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:1515: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+idZkam9zqAs chunks 5379 q 18 mode seq sec {'prep': 150.7, 'streams_seq': 2089.8} right_o0 {'Q': 6, 'base': 9, 'sal': 9, 'shuf': 9, 'top': 9, 'rand25': 9}
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+[h264 @ 0x555c5a5cc380] mmco: unref short failure
+vaL_vSdZKZo chunks 3473 q 18 mode seq sec {'prep': 61.4, 'streams_seq': 1353.0} right_o0 {'Q': 8, 'base': 7, 'sal': 8, 'shuf': 7, 'top': 9, 'rand25': 6}
+[h264 @ 0x555c5a5042c0] mmco: unref short failure
+[h264 @ 0x555c5a5042c0] mmco: unref short failure
+[h264 @ 0x555c5a5042c0] mmco: unref short failure
+[h264 @ 0x555c5a5042c0] mmco: unref short failure
+1FsiZgGZU70 chunks 2254 q 16 mode seq sec {'prep': 36.1, 'streams_seq': 860.3} right_o0 {'Q': 7, 'base': 11, 'sal': 9, 'shuf': 11, 'top': 9, 'rand25': 11}
+ALL_DONE173
