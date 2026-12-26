@@ -1,0 +1,199 @@
+REV=d8eb3610267c38f7689e560e44688492edc54cca job=4 stage=main part=8 out=/data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca
+torch 2.10.0
+transformers 5.5.4
+flash-attn 2.8.3+cu128torch2.10
+fla-core 0.5.2
+accelerate 1.13.0
+decord 0.6.0
+NVIDIA H20 102245335040
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:17,  3.85it/s]Loading weights:   0%|          | 2/760 [00:00<03:52,  3.26it/s]Loading weights:   3%|▎         | 24/760 [00:00<00:14, 49.32it/s]Loading weights:   5%|▌         | 41/760 [00:00<00:09, 75.79it/s]Loading weights:   7%|▋         | 54/760 [00:00<00:07, 88.51it/s]Loading weights:  11%|█         | 80/760 [00:01<00:05, 127.73it/s]Loading weights:  13%|█▎        | 96/760 [00:01<00:05, 130.27it/s]Loading weights:  16%|█▌        | 118/760 [00:01<00:04, 148.59it/s]Loading weights:  18%|█▊        | 135/760 [00:01<00:04, 148.02it/s]Loading weights:  20%|██        | 152/760 [00:01<00:04, 151.97it/s]Loading weights:  23%|██▎       | 172/760 [00:01<00:03, 150.38it/s]Loading weights:  26%|██▌       | 196/760 [00:01<00:03, 170.94it/s]Loading weights:  28%|██▊       | 214/760 [00:01<00:03, 160.22it/s]Loading weights:  31%|███       | 235/760 [00:01<00:03, 171.11it/s]Loading weights:  33%|███▎      | 254/760 [00:02<00:02, 168.85it/s]Loading weights:  36%|███▌      | 272/760 [00:02<00:02, 171.00it/s]Loading weights:  38%|███▊      | 292/760 [00:02<00:02, 177.02it/s]Loading weights:  41%|████      | 310/760 [00:02<00:02, 172.18it/s]Loading weights:  44%|████▎     | 331/760 [00:02<00:02, 177.39it/s]Loading weights:  46%|████▌     | 349/760 [00:02<00:02, 174.54it/s]Loading weights:  48%|████▊     | 367/760 [00:02<00:02, 165.00it/s]Loading weights:  52%|█████▏    | 394/760 [00:02<00:01, 192.54it/s]Loading weights:  54%|█████▍    | 414/760 [00:02<00:01, 178.36it/s]Loading weights:  65%|██████▌   | 495/760 [00:03<00:00, 346.23it/s]Loading weights:  93%|█████████▎| 709/760 [00:03<00:00, 841.10it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 236.94it/s]
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:1515: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+DONE O14bbpvy2x0 base 187.3654292281717
+DONE O14bbpvy2x0 arrival 142.33549543097615
+DONE O14bbpvy2x0 w1 143.2394176516682
+DONE O14bbpvy2x0 w4 141.99993218109012
+DONE O14bbpvy2x0 sum 143.2899656072259
+DONE O14bbpvy2x0 rescore 143.79269367083907
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/O14bbpvy2x0.json
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+[h264 @ 0x55cbb94b2fc0] mmco: unref short failure
+Token indices sequence length is longer than the specified maximum sequence length for this model (362984 > 262144). Running this sequence through the model will result in indexing errors
+DONE Z4HGQL_McDQ base 208.77351587079465
+DONE Z4HGQL_McDQ arrival 217.8975958377123
+DONE Z4HGQL_McDQ w1 215.2137544900179
+DONE Z4HGQL_McDQ w4 208.6811772827059
+DONE Z4HGQL_McDQ sum 207.6361392904073
+DONE Z4HGQL_McDQ rescore 208.87094684317708
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/Z4HGQL_McDQ.json
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+[h264 @ 0x55cbb8cdbbc0] mmco: unref short failure
+DONE 8NHmfpkxTSw base 351.7493449449539
+DONE 8NHmfpkxTSw arrival 351.99320937134326
+DONE 8NHmfpkxTSw w1 361.676558194682
+DONE 8NHmfpkxTSw w4 361.837833520025
+DONE 8NHmfpkxTSw sum 362.10972632840276
+DONE 8NHmfpkxTSw rescore 362.2981040403247
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/8NHmfpkxTSw.json
+ALL_DONE 4 main 8
+GPU_DONE 4 main 8 d8eb3610267c38f7689e560e44688492edc54cca

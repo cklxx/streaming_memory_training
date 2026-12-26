@@ -1,0 +1,94 @@
+REV=d8eb3610267c38f7689e560e44688492edc54cca job=4 stage=main part=13 out=/data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca
+torch 2.10.0+cu128
+transformers 5.5.4
+flash-attn 2.8.3+cu128torch2.10
+fla-core 0.5.2
+accelerate 1.13.0
+decord 0.6.0
+NVIDIA H20 102245335040
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<08:06,  1.56it/s]Loading weights:   4%|▎         | 27/760 [00:00<00:15, 47.39it/s]Loading weights:   6%|▌         | 43/760 [00:00<00:10, 69.31it/s]Loading weights:   9%|▊         | 65/760 [00:00<00:06, 102.25it/s]Loading weights:  11%|█         | 83/760 [00:01<00:06, 111.93it/s]Loading weights:  13%|█▎        | 100/760 [00:01<00:05, 123.35it/s]Loading weights:  16%|█▌        | 119/760 [00:01<00:04, 139.06it/s]Loading weights:  19%|█▉        | 143/760 [00:01<00:03, 162.15it/s]Loading weights:  21%|██▏       | 162/760 [00:01<00:03, 153.95it/s]Loading weights:  24%|██▍       | 183/760 [00:01<00:03, 166.76it/s]Loading weights:  26%|██▋       | 201/760 [00:01<00:03, 162.90it/s]Loading weights:  29%|██▉       | 221/760 [00:01<00:03, 169.87it/s]Loading weights:  31%|███▏      | 239/760 [00:01<00:03, 167.55it/s]Loading weights:  34%|███▍      | 257/760 [00:02<00:03, 164.88it/s]Loading weights:  36%|███▋      | 277/760 [00:02<00:02, 167.08it/s]Loading weights:  39%|███▊      | 294/760 [00:02<00:02, 160.80it/s]Loading weights:  41%|████      | 312/760 [00:02<00:02, 151.90it/s]Loading weights:  44%|████▍     | 333/760 [00:02<00:02, 159.99it/s]Loading weights:  46%|████▋     | 352/760 [00:02<00:02, 167.12it/s]Loading weights:  49%|████▊     | 369/760 [00:02<00:02, 159.82it/s]Loading weights:  51%|█████     | 386/760 [00:02<00:02, 157.33it/s]Loading weights:  53%|█████▎    | 406/760 [00:03<00:02, 167.24it/s]Loading weights:  56%|█████▌    | 423/760 [00:03<00:02, 159.70it/s]Loading weights:  78%|███████▊  | 589/760 [00:03<00:00, 570.74it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 227.31it/s]
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+[h264 @ 0x55bcd767a780] mmco: unref short failure
+DONE jp2M1hIEtsk base 199.69743643142283
+DONE jp2M1hIEtsk arrival 149.92937003821135
+DONE jp2M1hIEtsk w1 150.10138385556638
+DONE jp2M1hIEtsk w4 150.24284269101918
+DONE jp2M1hIEtsk sum 152.46475262008607
+DONE jp2M1hIEtsk rescore 150.33175271749496
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/jp2M1hIEtsk.json
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+[h264 @ 0x55bcd8597300] mmco: unref short failure
+Token indices sequence length is longer than the specified maximum sequence length for this model (403943 > 262144). Running this sequence through the model will result in indexing errors
+DONE vHlSoxg8WHo base 230.45612382888794
+DONE vHlSoxg8WHo arrival 229.12290846928954
+DONE vHlSoxg8WHo w1 231.23044397681952
+DONE vHlSoxg8WHo w4 228.13004847243428
+DONE vHlSoxg8WHo sum 230.6011949311942
+DONE vHlSoxg8WHo rescore 231.18320370279253
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/vHlSoxg8WHo.json
+DONE idZkam9zqAs base 371.0019979234785
+DONE idZkam9zqAs arrival 371.17917123809457
+DONE idZkam9zqAs w1 370.79076202586293
+DONE idZkam9zqAs w4 371.0082890801132
+DONE idZkam9zqAs sum 371.813370609656
+DONE idZkam9zqAs rescore 373.2054706569761
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/idZkam9zqAs.json
+ALL_DONE 4 main 13
+GPU_DONE 4 main 13 d8eb3610267c38f7689e560e44688492edc54cca

@@ -1,0 +1,54 @@
+REV=d8eb3610267c38f7689e560e44688492edc54cca job=4 stage=main part=2 out=/data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca
+torch 2.10.0
+transformers 5.5.4
+flash-attn 2.8.3+cu128torch2.10
+fla-core 0.5.2
+accelerate 1.13.0
+decord 0.6.0
+NVIDIA H20 102245335040
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<07:51,  1.61it/s]Loading weights:   3%|▎         | 23/760 [00:00<00:17, 42.32it/s]Loading weights:   5%|▌         | 41/760 [00:00<00:10, 70.66it/s]Loading weights:   7%|▋         | 56/760 [00:00<00:07, 88.21it/s]Loading weights:  11%|█         | 80/760 [00:01<00:05, 122.16it/s]Loading weights:  13%|█▎        | 98/760 [00:01<00:04, 135.27it/s]Loading weights:  16%|█▌        | 119/760 [00:01<00:04, 150.07it/s]Loading weights:  18%|█▊        | 137/760 [00:01<00:04, 153.91it/s]Loading weights:  20%|██        | 155/760 [00:01<00:04, 147.91it/s]Loading weights:  24%|██▍       | 182/760 [00:01<00:03, 175.48it/s]Loading weights:  26%|██▋       | 201/760 [00:01<00:03, 169.77it/s]Loading weights:  29%|██▉       | 222/760 [00:01<00:03, 178.67it/s]Loading weights:  32%|███▏      | 241/760 [00:01<00:03, 165.72it/s]Loading weights:  34%|███▍      | 259/760 [00:02<00:03, 165.17it/s]Loading weights:  37%|███▋      | 280/760 [00:02<00:02, 169.87it/s]Loading weights:  40%|████      | 306/760 [00:02<00:02, 185.05it/s]Loading weights:  43%|████▎     | 325/760 [00:02<00:02, 178.13it/s]Loading weights:  45%|████▌     | 344/760 [00:02<00:02, 180.10it/s]Loading weights:  48%|████▊     | 363/760 [00:02<00:02, 179.98it/s]Loading weights:  51%|█████     | 384/760 [00:02<00:02, 185.02it/s]Loading weights:  53%|█████▎    | 403/760 [00:02<00:01, 183.28it/s]Loading weights:  56%|█████▌    | 422/760 [00:02<00:01, 173.16it/s]Loading weights:  79%|███████▉  | 601/760 [00:03<00:00, 615.18it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 240.22it/s]
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+[h264 @ 0x55d5478e51c0] mmco: unref short failure
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:1515: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+DONE gbDR39yIs3Y base 176.36292462050915
+DONE gbDR39yIs3Y arrival 130.89275424554944
+DONE gbDR39yIs3Y w1 130.85603834874928
+DONE gbDR39yIs3Y w4 130.91568554192781
+DONE gbDR39yIs3Y sum 130.4579194728285
+DONE gbDR39yIs3Y rescore 129.4423920623958
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/gbDR39yIs3Y.json
+Token indices sequence length is longer than the specified maximum sequence length for this model (335432 > 262144). Running this sequence through the model will result in indexing errors
+DONE o-gLbgpzCc8 base 193.39036585576832
+DONE o-gLbgpzCc8 arrival 192.54171906784177
+DONE o-gLbgpzCc8 w1 197.47809676639736
+DONE o-gLbgpzCc8 w4 194.72298314608634
+DONE o-gLbgpzCc8 sum 194.53003504499793
+DONE o-gLbgpzCc8 rescore 195.38656952790916
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/o-gLbgpzCc8.json
+DONE QgWRyDV9Ozs base 343.99902482517064
+DONE QgWRyDV9Ozs arrival 342.53841031715274
+DONE QgWRyDV9Ozs w1 344.10338135808706
+DONE QgWRyDV9Ozs w4 343.8509886395186
+DONE QgWRyDV9Ozs sum 343.62109306640923
+DONE QgWRyDV9Ozs rescore 346.15902555175126
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/QgWRyDV9Ozs.json
+DONE Aiem1w_TvaA base 523.5126371905208
+DONE Aiem1w_TvaA arrival 516.1521601192653
+DONE Aiem1w_TvaA w1 518.8193424921483
+DONE Aiem1w_TvaA w4 513.9124748650938
+DONE Aiem1w_TvaA sum 511.95141569152474
+DONE Aiem1w_TvaA rescore 517.3961593266577
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job4/main/Aiem1w_TvaA.json
+ALL_DONE 4 main 2
+GPU_DONE 4 main 2 d8eb3610267c38f7689e560e44688492edc54cca
