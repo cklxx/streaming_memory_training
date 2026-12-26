@@ -1,0 +1,33 @@
+REV=d8eb3610267c38f7689e560e44688492edc54cca job=9 stage=read part=0 out=/data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca
+torch 2.10.0+cu128
+transformers 5.5.4
+flash-attn 2.8.3+cu128torch2.10
+fla-core 0.5.2
+accelerate 1.13.0
+decord 0.6.0
+NVIDIA H20 102245335040
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<02:05,  6.06it/s]Loading weights:   0%|          | 2/760 [00:00<04:10,  3.03it/s]Loading weights:   3%|▎         | 23/760 [00:00<00:16, 44.69it/s]Loading weights:   5%|▌         | 39/760 [00:00<00:10, 69.72it/s]Loading weights:   7%|▋         | 51/760 [00:00<00:09, 76.27it/s]Loading weights:   9%|▉         | 67/760 [00:01<00:08, 82.62it/s]Loading weights:  12%|█▏        | 91/760 [00:01<00:05, 117.80it/s]Loading weights:  14%|█▍        | 106/760 [00:01<00:06, 107.59it/s]Loading weights:  16%|█▌        | 120/760 [00:01<00:05, 114.30it/s]Loading weights:  18%|█▊        | 135/760 [00:01<00:05, 116.41it/s]Loading weights:  20%|██        | 152/760 [00:01<00:04, 125.28it/s]Loading weights:  23%|██▎       | 172/760 [00:01<00:04, 135.83it/s]Loading weights:  25%|██▍       | 187/760 [00:01<00:04, 129.54it/s]Loading weights:  27%|██▋       | 202/760 [00:02<00:04, 127.71it/s]Loading weights:  28%|██▊       | 216/760 [00:02<00:04, 130.61it/s]Loading weights:  30%|███       | 230/760 [00:02<00:04, 131.81it/s]Loading weights:  32%|███▏      | 244/760 [00:02<00:03, 132.55it/s]Loading weights:  34%|███▍      | 258/760 [00:02<00:04, 111.57it/s]Loading weights:  37%|███▋      | 280/760 [00:02<00:03, 133.12it/s]Loading weights:  40%|███▉      | 301/760 [00:02<00:03, 151.60it/s]Loading weights:  42%|████▏     | 317/760 [00:02<00:03, 125.94it/s]Loading weights:  44%|████▎     | 332/760 [00:03<00:03, 125.03it/s]Loading weights:  46%|████▌     | 347/760 [00:03<00:03, 129.17it/s]Loading weights:  48%|████▊     | 361/760 [00:03<00:03, 131.67it/s]Loading weights:  49%|████▉     | 375/760 [00:03<00:03, 114.29it/s]Loading weights:  51%|█████     | 388/760 [00:03<00:03, 114.28it/s]Loading weights:  53%|█████▎    | 400/760 [00:03<00:03, 113.35it/s]Loading weights:  55%|█████▍    | 417/760 [00:03<00:02, 122.95it/s]Loading weights:  61%|██████    | 464/760 [00:03<00:01, 212.25it/s]Loading weights:  74%|███████▍  | 566/760 [00:04<00:00, 430.66it/s]Loading weights:  90%|█████████ | 687/760 [00:04<00:00, 644.27it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 180.43it/s]
+DONE 30 full 69.61168641410768
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read-blank/30.json
+DONE 31 full 0.9599095229059458
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read-blank/31.json
+DONE 32 full 0.9993227701634169
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read-blank/32.json
+DONE 33 full 3.1499456707388163
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read-blank/33.json
+ALL_DONE 9 read 0
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<08:36,  1.47it/s]Loading weights:   0%|          | 2/760 [00:01<07:41,  1.64it/s]Loading weights:   4%|▎         | 27/760 [00:01<00:23, 31.56it/s]Loading weights:   6%|▌         | 42/760 [00:01<00:15, 47.85it/s]Loading weights:   7%|▋         | 54/760 [00:01<00:11, 59.27it/s]Loading weights:  10%|█         | 76/760 [00:01<00:07, 89.25it/s]Loading weights:  12%|█▏        | 91/760 [00:01<00:07, 94.57it/s]Loading weights:  14%|█▍        | 105/760 [00:01<00:06, 96.37it/s]Loading weights:  16%|█▌        | 123/760 [00:02<00:05, 110.10it/s]Loading weights:  19%|█▉        | 143/760 [00:02<00:04, 129.37it/s]Loading weights:  21%|██        | 158/760 [00:02<00:05, 106.87it/s]Loading weights:  24%|██▍       | 186/760 [00:02<00:04, 138.55it/s]Loading weights:  27%|██▋       | 202/760 [00:02<00:04, 125.76it/s]Loading weights:  29%|██▊       | 217/760 [00:02<00:04, 130.67it/s]Loading weights:  31%|███       | 232/760 [00:02<00:03, 134.19it/s]Loading weights:  33%|███▎      | 250/760 [00:02<00:03, 142.39it/s]Loading weights:  35%|███▍      | 265/760 [00:03<00:04, 111.51it/s]Loading weights:  38%|███▊      | 289/760 [00:03<00:03, 140.30it/s]Loading weights:  40%|████      | 305/760 [00:03<00:03, 142.87it/s]Loading weights:  42%|████▏     | 321/760 [00:03<00:03, 128.37it/s]Loading weights:  44%|████▍     | 336/760 [00:03<00:03, 130.84it/s]Loading weights:  46%|████▌     | 350/760 [00:03<00:03, 124.48it/s]Loading weights:  48%|████▊     | 364/760 [00:03<00:03, 122.56it/s]Loading weights:  51%|█████     | 384/760 [00:04<00:02, 134.38it/s]Loading weights:  52%|█████▎    | 399/760 [00:04<00:02, 131.57it/s]Loading weights:  54%|█████▍    | 414/760 [00:04<00:02, 133.75it/s]Loading weights:  57%|█████▋    | 432/760 [00:04<00:02, 145.52it/s]Loading weights:  73%|███████▎  | 556/760 [00:04<00:00, 444.87it/s]Loading weights:  90%|████████▉ | 681/760 [00:04<00:00, 664.44it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 163.56it/s]
+DONE 30 full 2.02745477296412
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read/30.json
+DONE 31 full 1.7195416986942291
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read/31.json
+DONE 32 full 1.4661773908883333
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read/32.json
+DONE 33 full 1.3064436726272106
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/read/33.json
+ALL_DONE 9 read 0
+GPU_DONE 9 read 0 d8eb3610267c38f7689e560e44688492edc54cca

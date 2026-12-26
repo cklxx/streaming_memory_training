@@ -1,0 +1,19 @@
+REV=d8eb3610267c38f7689e560e44688492edc54cca job=9 stage=smoke part=0 out=/data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca
+torch 2.10.0+cu128
+transformers 5.5.4
+flash-attn 2.8.3+cu128torch2.10
+fla-core 0.5.2
+accelerate 1.13.0
+decord 0.6.0
+NVIDIA H20 102245335040
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:15,  3.87it/s]Loading weights:   0%|          | 2/760 [00:00<04:56,  2.56it/s]Loading weights:   3%|▎         | 23/760 [00:00<00:18, 38.83it/s]Loading weights:   5%|▍         | 37/760 [00:00<00:12, 57.69it/s]Loading weights:   6%|▋         | 48/760 [00:01<00:12, 58.74it/s]Loading weights:   9%|▊         | 66/760 [00:01<00:08, 82.22it/s]Loading weights:  11%|█         | 80/760 [00:01<00:07, 92.84it/s]Loading weights:  12%|█▏        | 94/760 [00:01<00:06, 99.55it/s]Loading weights:  14%|█▍        | 107/760 [00:01<00:06, 103.96it/s]Loading weights:  16%|█▌        | 120/760 [00:01<00:05, 107.21it/s]Loading weights:  18%|█▊        | 135/760 [00:01<00:05, 118.03it/s]Loading weights:  19%|█▉        | 148/760 [00:01<00:05, 104.13it/s]Loading weights:  22%|██▏       | 168/760 [00:02<00:04, 125.98it/s]Loading weights:  24%|██▍       | 182/760 [00:02<00:04, 124.11it/s]Loading weights:  26%|██▌       | 196/760 [00:02<00:04, 127.24it/s]Loading weights:  28%|██▊       | 210/760 [00:02<00:04, 116.00it/s]Loading weights:  30%|██▉       | 225/760 [00:02<00:04, 123.65it/s]Loading weights:  31%|███▏      | 239/760 [00:02<00:04, 125.32it/s]Loading weights:  33%|███▎      | 253/760 [00:02<00:04, 123.12it/s]Loading weights:  35%|███▌      | 266/760 [00:02<00:04, 119.75it/s]Loading weights:  37%|███▋      | 279/760 [00:03<00:04, 116.36it/s]Loading weights:  39%|███▊      | 293/760 [00:03<00:03, 120.21it/s]Loading weights:  41%|████      | 311/760 [00:03<00:03, 132.99it/s]Loading weights:  43%|████▎     | 329/760 [00:03<00:02, 144.96it/s]Loading weights:  45%|████▌     | 344/760 [00:03<00:03, 137.17it/s]Loading weights:  47%|████▋     | 358/760 [00:03<00:03, 127.05it/s]Loading weights:  49%|████▉     | 371/760 [00:03<00:03, 108.66it/s]Loading weights:  51%|█████     | 385/760 [00:03<00:03, 109.40it/s]Loading weights:  52%|█████▏    | 398/760 [00:03<00:03, 110.72it/s]Loading weights:  54%|█████▍    | 412/760 [00:04<00:03, 115.98it/s]Loading weights:  56%|█████▌    | 424/760 [00:04<00:03, 109.06it/s]Loading weights:  72%|███████▏  | 550/760 [00:04<00:00, 407.01it/s]Loading weights:  90%|████████▉ | 681/760 [00:04<00:00, 650.42it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 169.00it/s]
+DONE 30 base 93.02627795003355
+DONE 30 recent 16.675771489739418
+DONE 30 rand 17.825442479923368
+DONE 30 arrival 16.42145107872784
+DONE 30 full 17.21235745213926
+PASS /data02/later-use/handoff_acl27_d8eb361/output/d8eb3610267c38f7689e560e44688492edc54cca/job9/smoke/30.json
+ALL_DONE 9 smoke 0
+GPU_DONE 9 smoke 0 d8eb3610267c38f7689e560e44688492edc54cca
