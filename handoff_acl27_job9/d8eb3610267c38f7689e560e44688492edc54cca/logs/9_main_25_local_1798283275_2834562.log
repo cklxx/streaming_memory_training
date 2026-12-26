@@ -1,0 +1,19 @@
+REV=d8eb3610267c38f7689e560e44688492edc54cca job=9 stage=main part=25 out=/data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca
+torch 2.10.0+cu128
+transformers 5.5.4
+flash-attn 2.8.3+cu128torch2.10
+fla-core 0.5.2
+accelerate 1.13.0
+decord 0.6.0
+NVIDIA H20 102245335040
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<08:01,  1.57it/s]Loading weights:   4%|▎         | 27/760 [00:00<00:15, 47.74it/s]Loading weights:   6%|▌         | 43/760 [00:00<00:10, 70.00it/s]Loading weights:   9%|▊         | 66/760 [00:01<00:07, 95.68it/s]Loading weights:  12%|█▏        | 94/760 [00:01<00:04, 133.96it/s]Loading weights:  15%|█▍        | 113/760 [00:01<00:04, 146.68it/s]Loading weights:  18%|█▊        | 133/760 [00:01<00:04, 154.79it/s]Loading weights:  20%|██        | 152/760 [00:01<00:03, 155.22it/s]Loading weights:  23%|██▎       | 173/760 [00:01<00:03, 165.51it/s]Loading weights:  26%|██▌       | 196/760 [00:01<00:03, 177.12it/s]Loading weights:  28%|██▊       | 215/760 [00:01<00:03, 167.98it/s]Loading weights:  31%|███▏      | 239/760 [00:01<00:03, 165.87it/s]Loading weights:  34%|███▍      | 259/760 [00:02<00:03, 164.09it/s]Loading weights:  38%|███▊      | 288/760 [00:02<00:02, 190.18it/s]Loading weights:  41%|████      | 308/760 [00:02<00:02, 179.92it/s]Loading weights:  44%|████▎     | 331/760 [00:02<00:02, 184.63it/s]Loading weights:  46%|████▌     | 350/760 [00:02<00:02, 176.23it/s]Loading weights:  48%|████▊     | 368/760 [00:02<00:02, 167.60it/s]Loading weights:  51%|█████     | 386/760 [00:02<00:02, 166.47it/s]Loading weights:  54%|█████▍    | 411/760 [00:02<00:01, 179.22it/s]Loading weights:  56%|█████▋    | 429/760 [00:03<00:01, 178.05it/s]Loading weights:  83%|████████▎ | 632/760 [00:03<00:00, 683.47it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 239.23it/s]
+DONE 25 base 178.32835983112454
+DONE 25 recent 113.3067281153053
+DONE 25 rand 112.64985262230039
+DONE 25 arrival 125.25885419361293
+DONE 25 full 128.57587872445583
+PASS /data02/later-use/handoff_acl27_d8eb361/output_prerun/d8eb3610267c38f7689e560e44688492edc54cca/job9/main/25.json
+ALL_DONE 9 main 25
+GPU_DONE 9 main 25 d8eb3610267c38f7689e560e44688492edc54cca
