@@ -1,0 +1,56 @@
+55b7d53d6d18585883b4ad864ecb0cc146ca640f job=12 stage=main part=21
+NVIDIA H20 2.10.0+cu128 5.5.4
+PLAN 12 main ['4qYqPmIO0v0', 'h5Jx12SYKzk', 'elprD1hnDyU', '1evyOuQz-jM', 'qeefjE74SXI', '9tBsMSDoDqk', 'U9-Qy3H_UBY', 'AnWKOvjFl8k', '9HPFkUhOp1Q', '5R64pAPUZmk', 'IaTaaNinolU', 'zOgYnntFl-k', 'VoJ-Ey6q8uM', 'a8IGDMrohnY', '4V6G0qYVoBg', '84EpEwIVFdU', 'RP1AL2DU6vQ', '27YZLpw0M98', '9_M4bNOxsYs', 'fo0Hmch2YS0', 'QhL6ICNQ_So', '21q-lDikdBg'] {'revision': '55b7d53d6d18585883b4ad864ecb0cc146ca640f', 'job': '12', 'config': '6a0267d2dd92013375827455d8fc8990c072b5f1411233af87184fab812d6631', 'protocol': 'ceaaac9a654eca427f6f5448a3b01d8b7c2075936a0a8e7130079421f485cebd'}
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:36,  3.51it/s]Loading weights:   0%|          | 2/760 [00:00<05:05,  2.48it/s]Loading weights:   3%|▎         | 21/760 [00:00<00:21, 34.00it/s]Loading weights:   5%|▍         | 37/760 [00:00<00:12, 57.36it/s]Loading weights:   6%|▋         | 48/760 [00:01<00:12, 59.00it/s]Loading weights:   9%|▊         | 65/760 [00:01<00:08, 78.69it/s]Loading weights:  11%|█         | 80/760 [00:01<00:07, 87.09it/s]Loading weights:  13%|█▎        | 96/760 [00:01<00:06, 99.45it/s]Loading weights:  14%|█▍        | 108/760 [00:01<00:06, 102.75it/s]Loading weights:  16%|█▌        | 121/760 [00:01<00:06, 96.37it/s] Loading weights:  18%|█▊        | 133/760 [00:01<00:06, 95.17it/s]Loading weights:  19%|█▉        | 144/760 [00:02<00:06, 98.55it/s]Loading weights:  20%|██        | 155/760 [00:02<00:08, 72.33it/s]Loading weights:  23%|██▎       | 172/760 [00:02<00:06, 90.26it/s]Loading weights:  24%|██▍       | 185/760 [00:02<00:05, 97.92it/s]Loading weights:  26%|██▌       | 199/760 [00:02<00:05, 107.72it/s]Loading weights:  28%|██▊       | 211/760 [00:02<00:05, 98.50it/s] Loading weights:  30%|██▉       | 226/760 [00:02<00:05, 96.91it/s]Loading weights:  32%|███▏      | 240/760 [00:03<00:05, 95.78it/s]Loading weights:  33%|███▎      | 254/760 [00:03<00:04, 101.57it/s]Loading weights:  35%|███▍      | 265/760 [00:03<00:05, 98.12it/s] Loading weights:  37%|███▋      | 279/760 [00:03<00:04, 105.18it/s]Loading weights:  39%|███▊      | 293/760 [00:03<00:04, 109.50it/s]Loading weights:  40%|████      | 306/760 [00:03<00:04, 108.13it/s]Loading weights:  42%|████▏     | 317/760 [00:03<00:04, 102.25it/s]Loading weights:  44%|████▎     | 332/760 [00:03<00:03, 110.04it/s]Loading weights:  46%|████▌     | 346/760 [00:04<00:03, 111.42it/s]Loading weights:  47%|████▋     | 360/760 [00:04<00:03, 116.26it/s]Loading weights:  49%|████▉     | 372/760 [00:04<00:03, 109.34it/s]Loading weights:  51%|█████     | 386/760 [00:04<00:03, 113.68it/s]Loading weights:  52%|█████▎    | 399/760 [00:04<00:03, 115.46it/s]Loading weights:  54%|█████▍    | 414/760 [00:04<00:02, 120.53it/s]Loading weights:  56%|█████▌    | 427/760 [00:04<00:02, 121.73it/s]Loading weights:  74%|███████▍  | 563/760 [00:04<00:00, 465.19it/s]Loading weights:  93%|█████████▎| 705/760 [00:04<00:00, 732.54it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 153.13it/s]
+videos 22 chunks 22970 gpu NVIDIA H20 102.2 GB model /data02/later-use/models/Qwen3.5-9B FACL [2, 2, 2, 2, 0, 0, 0, 0] FULL [3, 7, 11, 15, 19, 23, 27, 31] streams ['DSorig']
+Token indices sequence length is longer than the specified maximum sequence length for this model (401606 > 262144). Running this sequence through the model will result in indexing errors
+CHECK {"options_seen": [4], "pass": true}
+4qYqPmIO0v0 chunks 3274 q 3 sec {'prep': 89.9, 'stream_DSorig': 370.6} total 474.4 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+h5Jx12SYKzk chunks 2900 q 3 sec {'prep': 58.8, 'stream_DSorig': 316.3} total 376.7 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+elprD1hnDyU chunks 2710 q 3 sec {'prep': 53.8, 'stream_DSorig': 296.4} total 351.7 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+1evyOuQz-jM chunks 2505 q 3 sec {'prep': 51.2, 'stream_DSorig': 287.7} total 340.5 gb 19.9 right_o0 {'Q': 2, 'DSorig': 2}
+qeefjE74SXI chunks 2253 q 3 sec {'prep': 36.8, 'stream_DSorig': 258.6} total 297.0 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+9tBsMSDoDqk chunks 2032 q 3 sec {'prep': 42.3, 'stream_DSorig': 234.6} total 278.5 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+U9-Qy3H_UBY chunks 1895 q 3 sec {'prep': 44.0, 'stream_DSorig': 217.8} total 263.4 gb 19.9 right_o0 {'Q': 2, 'DSorig': 2}
+AnWKOvjFl8k chunks 1819 q 3 sec {'prep': 35.6, 'stream_DSorig': 198.8} total 236.0 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+9HPFkUhOp1Q chunks 660 q 3 sec {'prep': 12.5, 'stream_DSorig': 74.2} total 88.2 gb 19.9 right_o0 {'Q': 0, 'DSorig': 1}
+5R64pAPUZmk chunks 605 q 3 sec {'prep': 13.8, 'stream_DSorig': 67.8} total 83.2 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+IaTaaNinolU chunks 478 q 3 sec {'prep': 8.5, 'stream_DSorig': 53.4} total 63.4 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+zOgYnntFl-k chunks 474 q 3 sec {'prep': 9.5, 'stream_DSorig': 52.4} total 63.5 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+VoJ-Ey6q8uM chunks 329 q 3 sec {'prep': 6.6, 'stream_DSorig': 35.7} total 44.1 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+a8IGDMrohnY chunks 311 q 3 sec {'prep': 11.8, 'stream_DSorig': 32.2} total 45.7 gb 19.9 right_o0 {'Q': 2, 'DSorig': 2}
+4V6G0qYVoBg chunks 120 q 3 sec {'prep': 1.9, 'stream_DSorig': 12.2} total 15.8 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+84EpEwIVFdU chunks 115 q 3 sec {'prep': 3.9, 'stream_DSorig': 10.9} total 16.5 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+RP1AL2DU6vQ chunks 109 q 3 sec {'prep': 2.1, 'stream_DSorig': 9.8} total 13.4 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+27YZLpw0M98 chunks 102 q 3 sec {'prep': 2.1, 'stream_DSorig': 9.4} total 13.0 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+9_M4bNOxsYs chunks 88 q 3 sec {'prep': 1.6, 'stream_DSorig': 8.0} total 11.3 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+fo0Hmch2YS0 chunks 80 q 3 sec {'prep': 1.5, 'stream_DSorig': 8.5} total 11.8 gb 19.9 right_o0 {'Q': 0, 'DSorig': 3}
+[h264 @ 0x5648e46e2280] mmco: unref short failure
+QhL6ICNQ_So chunks 58 q 3 sec {'prep': 0.9, 'stream_DSorig': 4.9} total 7.6 gb 19.9 right_o0 {'Q': 1, 'DSorig': 2}
+21q-lDikdBg chunks 53 q 3 sec {'prep': 1.1, 'stream_DSorig': 4.6} total 7.4 gb 19.9 right_o0 {'Q': 2, 'DSorig': 2}
+ALL_DONE171
+PASS 4qYqPmIO0v0 3155.27 19.9
+PASS h5Jx12SYKzk 0.0 19.9
+PASS elprD1hnDyU 0.0 19.9
+PASS 1evyOuQz-jM 0.0 19.9
+PASS qeefjE74SXI 0.0 19.9
+PASS 9tBsMSDoDqk 0.0 19.9
+PASS U9-Qy3H_UBY 0.0 19.9
+PASS AnWKOvjFl8k 0.0 19.9
+PASS 9HPFkUhOp1Q 0.0 19.9
+PASS 5R64pAPUZmk 0.0 19.9
+PASS IaTaaNinolU 0.0 19.9
+PASS zOgYnntFl-k 0.0 19.9
+PASS VoJ-Ey6q8uM 0.0 19.9
+PASS a8IGDMrohnY 0.0 19.9
+PASS 4V6G0qYVoBg 0.0 19.9
+PASS 84EpEwIVFdU 0.0 19.9
+PASS RP1AL2DU6vQ 0.0 19.9
+PASS 27YZLpw0M98 0.0 19.9
+PASS 9_M4bNOxsYs 0.0 19.9
+PASS fo0Hmch2YS0 0.0 19.9
+PASS QhL6ICNQ_So 0.0 19.9
+PASS 21q-lDikdBg 0.0 19.9
+GPU_DONE 12 main 21 55b7d53d6d18585883b4ad864ecb0cc146ca640f 22

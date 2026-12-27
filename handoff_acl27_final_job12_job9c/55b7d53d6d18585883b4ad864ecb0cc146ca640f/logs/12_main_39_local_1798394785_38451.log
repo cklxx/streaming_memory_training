@@ -1,0 +1,53 @@
+55b7d53d6d18585883b4ad864ecb0cc146ca640f job=12 stage=main part=39
+NVIDIA H20 2.10.0+cu128 5.5.4
+PLAN 12 main ['7tLtu3QT2OI', 'oue5A-7Hpx4', '1NH5dJ9VRvU', 'D0ZMmQjKn2Q', 'oT1irsG3wE0', 'j27UP4zz_6U', 'CoPfYGgzCkM', 'K7YNoRZMv2k', 'FMdEkj5HEqg', 'VQKpMmBDtZo', 'K64wRD8eaus', 'TtJVJ9UP7M0', 'V6ui161NyTg', 'eWUAB194qhU', '8-aI8Fp2bPU', 'ZfNSxRiYfZQ', 'Atf_Af1q_5w', 'hsKmC7RwHvo', '4H8hcvNeWtg', '1tidNDIpKSY', 'rQhLWHtHyiM'] {'revision': '55b7d53d6d18585883b4ad864ecb0cc146ca640f', 'job': '12', 'config': '6a0267d2dd92013375827455d8fc8990c072b5f1411233af87184fab812d6631', 'protocol': 'ceaaac9a654eca427f6f5448a3b01d8b7c2075936a0a8e7130079421f485cebd'}
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:02,  4.16it/s]Loading weights:   0%|          | 2/760 [00:00<04:33,  2.78it/s]Loading weights:   3%|▎         | 21/760 [00:00<00:19, 37.53it/s]Loading weights:   5%|▌         | 40/760 [00:00<00:10, 66.97it/s]Loading weights:   7%|▋         | 52/760 [00:01<00:09, 75.74it/s]Loading weights:  10%|▉         | 75/760 [00:01<00:06, 111.99it/s]Loading weights:  12%|█▏        | 90/760 [00:01<00:05, 117.61it/s]Loading weights:  14%|█▍        | 105/760 [00:01<00:05, 114.80it/s]Loading weights:  16%|█▌        | 121/760 [00:01<00:05, 122.45it/s]Loading weights:  18%|█▊        | 139/760 [00:01<00:04, 132.77it/s]Loading weights:  20%|██        | 154/760 [00:01<00:04, 122.59it/s]Loading weights:  23%|██▎       | 174/760 [00:01<00:04, 138.71it/s]Loading weights:  26%|██▌       | 196/760 [00:01<00:03, 158.63it/s]Loading weights:  28%|██▊       | 213/760 [00:02<00:03, 145.16it/s]Loading weights:  31%|███▏      | 238/760 [00:02<00:03, 170.23it/s]Loading weights:  34%|███▎      | 256/760 [00:02<00:03, 159.23it/s]Loading weights:  37%|███▋      | 278/760 [00:02<00:02, 167.47it/s]Loading weights:  39%|███▉      | 296/760 [00:02<00:02, 163.08it/s]Loading weights:  41%|████      | 313/760 [00:02<00:02, 151.77it/s]Loading weights:  44%|████▍     | 333/760 [00:02<00:02, 163.57it/s]Loading weights:  47%|████▋     | 357/760 [00:02<00:02, 181.50it/s]Loading weights:  49%|████▉     | 376/760 [00:03<00:02, 169.03it/s]Loading weights:  52%|█████▏    | 397/760 [00:03<00:02, 178.91it/s]Loading weights:  55%|█████▍    | 416/760 [00:03<00:02, 168.36it/s]Loading weights:  63%|██████▎   | 479/760 [00:03<00:00, 290.39it/s]Loading weights:  88%|████████▊ | 669/760 [00:03<00:00, 731.93it/s]Loading weights: 100%|██████████| 760/760 [00:03<00:00, 214.64it/s]
+videos 21 chunks 22966 gpu NVIDIA H20 102.2 GB model /data02/later-use/models/Qwen3.5-9B FACL [2, 2, 2, 2, 0, 0, 0, 0] FULL [3, 7, 11, 15, 19, 23, 27, 31] streams ['DSorig']
+Token indices sequence length is longer than the specified maximum sequence length for this model (335714 > 262144). Running this sequence through the model will result in indexing errors
+CHECK {"options_seen": [4], "pass": true}
+7tLtu3QT2OI chunks 3090 q 3 sec {'prep': 77.3, 'stream_DSorig': 344.2} total 435.3 gb 19.7 right_o0 {'Q': 1, 'DSorig': 2}
+oue5A-7Hpx4 chunks 3085 q 3 sec {'prep': 63.6, 'stream_DSorig': 346.4} total 411.6 gb 19.9 right_o0 {'Q': 2, 'DSorig': 2}
+1NH5dJ9VRvU chunks 2705 q 3 sec {'prep': 66.3, 'stream_DSorig': 310.4} total 378.3 gb 19.9 right_o0 {'Q': 0, 'DSorig': 2}
+D0ZMmQjKn2Q chunks 2513 q 3 sec {'prep': 39.4, 'stream_DSorig': 262.1} total 303.1 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+oT1irsG3wE0 chunks 2238 q 3 sec {'prep': 44.8, 'stream_DSorig': 234.1} total 280.4 gb 19.9 right_o0 {'Q': 0, 'DSorig': 3}
+j27UP4zz_6U chunks 2053 q 3 sec {'prep': 39.5, 'stream_DSorig': 234.9} total 276.0 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+CoPfYGgzCkM chunks 1855 q 3 sec {'prep': 35.1, 'stream_DSorig': 200.8} total 237.5 gb 19.9 right_o0 {'Q': 2, 'DSorig': 2}
+K7YNoRZMv2k chunks 1838 q 3 sec {'prep': 35.5, 'stream_DSorig': 206.3} total 243.4 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+FMdEkj5HEqg chunks 687 q 3 sec {'prep': 14.4, 'stream_DSorig': 76.3} total 92.3 gb 19.9 right_o0 {'Q': 0, 'DSorig': 1}
+VQKpMmBDtZo chunks 571 q 3 sec {'prep': 8.5, 'stream_DSorig': 59.3} total 69.3 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+K64wRD8eaus chunks 506 q 3 sec {'prep': 9.0, 'stream_DSorig': 51.0} total 61.5 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+TtJVJ9UP7M0 chunks 446 q 3 sec {'prep': 7.4, 'stream_DSorig': 45.8} total 54.7 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+V6ui161NyTg chunks 356 q 3 sec {'prep': 4.7, 'stream_DSorig': 35.7} total 41.9 gb 19.9 right_o0 {'Q': 1, 'DSorig': 1}
+eWUAB194qhU chunks 294 q 3 sec {'prep': 5.9, 'stream_DSorig': 29.1} total 36.5 gb 19.9 right_o0 {'Q': 3, 'DSorig': 3}
+8-aI8Fp2bPU chunks 262 q 3 sec {'prep': 5.4, 'stream_DSorig': 25.8} total 32.8 gb 19.9 right_o0 {'Q': 1, 'DSorig': 3}
+ZfNSxRiYfZQ chunks 105 q 3 sec {'prep': 2.2, 'stream_DSorig': 9.9} total 13.8 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+Atf_Af1q_5w chunks 96 q 3 sec {'prep': 1.6, 'stream_DSorig': 8.9} total 12.1 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+hsKmC7RwHvo chunks 84 q 3 sec {'prep': 1.8, 'stream_DSorig': 7.1} total 10.5 gb 19.9 right_o0 {'Q': 3, 'DSorig': 3}
+4H8hcvNeWtg chunks 73 q 3 sec {'prep': 1.3, 'stream_DSorig': 6.2} total 9.2 gb 19.9 right_o0 {'Q': 0, 'DSorig': 1}
+1tidNDIpKSY chunks 60 q 3 sec {'prep': 1.3, 'stream_DSorig': 4.9} total 7.8 gb 19.9 right_o0 {'Q': 2, 'DSorig': 3}
+rQhLWHtHyiM chunks 49 q 3 sec {'prep': 1.0, 'stream_DSorig': 4.4} total 7.1 gb 19.9 right_o0 {'Q': 3, 'DSorig': 3}
+ALL_DONE171
+PASS 7tLtu3QT2OI 3065.29 19.7
+PASS oue5A-7Hpx4 0.0 19.9
+PASS 1NH5dJ9VRvU 0.0 19.9
+PASS D0ZMmQjKn2Q 0.0 19.9
+PASS oT1irsG3wE0 0.0 19.9
+PASS j27UP4zz_6U 0.0 19.9
+PASS CoPfYGgzCkM 0.0 19.9
+PASS K7YNoRZMv2k 0.0 19.9
+PASS FMdEkj5HEqg 0.0 19.9
+PASS VQKpMmBDtZo 0.0 19.9
+PASS K64wRD8eaus 0.0 19.9
+PASS TtJVJ9UP7M0 0.0 19.9
+PASS V6ui161NyTg 0.0 19.9
+PASS eWUAB194qhU 0.0 19.9
+PASS 8-aI8Fp2bPU 0.0 19.9
+PASS ZfNSxRiYfZQ 0.0 19.9
+PASS Atf_Af1q_5w 0.0 19.9
+PASS hsKmC7RwHvo 0.0 19.9
+PASS 4H8hcvNeWtg 0.0 19.9
+PASS 1tidNDIpKSY 0.0 19.9
+PASS rQhLWHtHyiM 0.0 19.9
+GPU_DONE 12 main 39 55b7d53d6d18585883b4ad864ecb0cc146ca640f 21
