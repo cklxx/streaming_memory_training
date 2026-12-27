@@ -1,0 +1,9 @@
+55b7d53d6d18585883b4ad864ecb0cc146ca640f job=10 stage=main part=7
+NVIDIA H20 2.10.0+cu128 5.5.4
+PLAN 10 main ['-hgaSElC3wU', 'q01CUy_gwdU', 'wgBlACG927Y'] {'revision': '55b7d53d6d18585883b4ad864ecb0cc146ca640f', 'job': '10', 'config': '8f86cb1f09422ef5f6ebc2031b6db83f0ba8b60931cdfa7102a3ec6dcd9d4203', 'protocol': '4d643df1234994dad3af75ee9475aadebe2084e4456ffabd977c44357ab70110'}
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 765/2076 [00:00<00:00, 7640.99it/s]Loading weights:  74%|███████▎  | 1530/2076 [00:00<00:00, 7093.49it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 7011.94it/s]
+layers 42 own_g [5, 11, 17, 23] readers {5: [5], 11: [11], 17: [17], 23: [23, 29, 35, 41]} n own_s 20 SW 512 NH 8 PAD 0 LET [236776, 236799, 236780, 236796, 236788] PRE [2, 105, 2364, 107]
+PASS -hgaSElC3wU 1681.31 22.463501824
+PASS q01CUy_gwdU 751.56 21.191448064
+PASS wgBlACG927Y 538.0 20.906366464
+GPU_DONE 10 main 7 55b7d53d6d18585883b4ad864ecb0cc146ca640f 3
