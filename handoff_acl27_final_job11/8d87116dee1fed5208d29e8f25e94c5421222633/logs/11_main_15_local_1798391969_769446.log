@@ -1,0 +1,93 @@
+8d87116dee1fed5208d29e8f25e94c5421222633 job=11 stage=main part=15
+NVIDIA H20 2.10.0+cu128 5.5.4
+PLAN 11 main ['T1yhBv1ytzw', '28CIeC8cZks', 'cXDT44zT8JY'] {'revision': '8d87116dee1fed5208d29e8f25e94c5421222633', 'job': '11', 'config': '475f2267704fa0828d95ed1058926b8b7d05f34ceba0eb9840d94690fa0fda34', 'protocol': '4d643df1234994dad3af75ee9475aadebe2084e4456ffabd977c44357ab70110'}
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:10,  5.74it/s]Loading weights:   0%|          | 2/750 [00:00<02:55,  4.26it/s]Loading weights:   2%|▏         | 15/750 [00:00<00:20, 36.73it/s]Loading weights:   4%|▍         | 32/750 [00:00<00:10, 71.52it/s]Loading weights:   6%|▋         | 48/750 [00:00<00:07, 93.74it/s]Loading weights:   8%|▊         | 61/750 [00:00<00:06, 100.07it/s]Loading weights:  10%|█         | 78/750 [00:00<00:05, 118.78it/s]Loading weights:  12%|█▏        | 93/750 [00:01<00:05, 123.08it/s]Loading weights:  15%|█▍        | 111/750 [00:01<00:04, 137.00it/s]Loading weights:  17%|█▋        | 126/750 [00:01<00:04, 127.98it/s]Loading weights:  19%|█▊        | 140/750 [00:01<00:04, 130.77it/s]Loading weights:  21%|██        | 158/750 [00:01<00:04, 137.67it/s]Loading weights:  23%|██▎       | 173/750 [00:01<00:04, 132.81it/s]Loading weights:  25%|██▌       | 188/750 [00:01<00:04, 135.57it/s]Loading weights:  27%|██▋       | 203/750 [00:01<00:04, 134.85it/s]Loading weights:  29%|██▉       | 220/750 [00:02<00:03, 142.43it/s]Loading weights:  31%|███▏      | 235/750 [00:02<00:03, 143.09it/s]Loading weights:  33%|███▎      | 250/750 [00:02<00:03, 143.62it/s]Loading weights:  36%|███▌      | 268/750 [00:02<00:03, 152.27it/s]Loading weights:  38%|███▊      | 284/750 [00:02<00:03, 149.60it/s]Loading weights:  40%|████      | 301/750 [00:02<00:02, 151.65it/s]Loading weights:  42%|████▏     | 317/750 [00:02<00:02, 145.07it/s]Loading weights:  45%|████▍     | 334/750 [00:02<00:02, 151.06it/s]Loading weights:  47%|████▋     | 350/750 [00:02<00:02, 148.87it/s]Loading weights:  49%|████▉     | 368/750 [00:02<00:02, 150.81it/s]Loading weights:  51%|█████     | 384/750 [00:03<00:02, 153.25it/s]Loading weights:  59%|█████▊    | 439/750 [00:03<00:01, 264.91it/s]Loading weights:  80%|████████  | 602/750 [00:03<00:00, 657.33it/s]Loading weights:  98%|█████████▊| 733/750 [00:03<00:00, 836.90it/s]Loading weights: 100%|██████████| 750/750 [00:03<00:00, 218.41it/s]
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py:1160: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+[h264 @ 0x55e5046d4080] mmco: unref short failure
+PASS T1yhBv1ytzw 2489.42 19.130175488
+PASS 28CIeC8cZks 1596.52 19.120037888
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+[h264 @ 0x55e525f99440] mmco: unref short failure
+PASS cXDT44zT8JY 1131.17 19.115015168
+GPU_DONE 11 main 15 8d87116dee1fed5208d29e8f25e94c5421222633 3
