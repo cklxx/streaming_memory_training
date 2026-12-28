@@ -1,0 +1,12 @@
+1d224ac39f304dabe714fc4d502f95c3aa1156c6 job=6a stage=main part=7
+NVIDIA H20 2.10.0+cu128 5.5.4
+4B controls only. Frozen is a separate ovo-115 run.
+PLAN 6a main ['-hgaSElC3wU', 'q01CUy_gwdU', 'wgBlACG927Y'] {'revision': '1d224ac39f304dabe714fc4d502f95c3aa1156c6', 'job': '6a', 'config': '57110848d910672e3ebc6a62c28d0c07b6336b10bee0583e0afca209dfaaa853', 'protocol': '4d643df1234994dad3af75ee9475aadebe2084e4456ffabd977c44357ab70110', 'reviewed_diagnostic': '9c8de3511e8e26282a2031a616b6f3ad2f37417b'}
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<01:41,  7.14it/s]Loading weights:   6%|▌         | 40/723 [00:00<00:03, 198.47it/s]Loading weights:  11%|█         | 77/723 [00:00<00:02, 269.75it/s]Loading weights:  16%|█▌        | 115/723 [00:00<00:01, 310.31it/s]Loading weights:  21%|██        | 151/723 [00:00<00:01, 324.30it/s]Loading weights:  26%|██▌       | 186/723 [00:00<00:01, 328.84it/s]Loading weights:  31%|███       | 223/723 [00:00<00:01, 340.29it/s]Loading weights:  36%|███▌      | 258/723 [00:00<00:01, 318.69it/s]Loading weights:  42%|████▏     | 301/723 [00:00<00:01, 347.18it/s]Loading weights:  47%|████▋     | 337/723 [00:01<00:01, 341.41it/s]Loading weights:  51%|█████▏    | 372/723 [00:01<00:01, 327.94it/s]Loading weights:  57%|█████▋    | 411/723 [00:01<00:00, 343.56it/s]Loading weights:  73%|███████▎  | 530/723 [00:01<00:00, 583.72it/s]Loading weights: 100%|██████████| 723/723 [00:01<00:00, 479.31it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (852524 > 262144). Running this sequence through the model will result in indexing errors
+PASS -hgaSElC3wU 1120.02 10.018498048
+PASS q01CUy_gwdU 498.52 10.001108992
+PASS wgBlACG927Y 357.32 10.005231104
+GPU_DONE 6a main 7 1d224ac39f304dabe714fc4d502f95c3aa1156c6 3
