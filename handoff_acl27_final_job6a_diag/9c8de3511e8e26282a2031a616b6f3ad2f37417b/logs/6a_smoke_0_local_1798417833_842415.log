@@ -1,0 +1,53 @@
+9c8de3511e8e26282a2031a616b6f3ad2f37417b job=6a stage=smoke part=0
+NVIDIA H20 2.10.0+cu128 5.5.4
+PLAN 6a smoke ['iA_69g87Ilw'] {'revision': '9c8de3511e8e26282a2031a616b6f3ad2f37417b', 'job': '6a', 'config': '57110848d910672e3ebc6a62c28d0c07b6336b10bee0583e0afca209dfaaa853', 'protocol': '4d643df1234994dad3af75ee9475aadebe2084e4456ffabd977c44357ab70110'}
+Current Python version 3.10 is below the recommended 3.11 version. It is recommended to upgrade to Python 3.11 or higher for the best experience.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<01:57,  6.16it/s]Loading weights:   5%|▍         | 36/723 [00:00<00:04, 165.91it/s]Loading weights:   9%|▉         | 66/723 [00:00<00:03, 214.18it/s]Loading weights:  14%|█▎        | 98/723 [00:00<00:02, 247.45it/s]Loading weights:  18%|█▊        | 131/723 [00:00<00:02, 271.69it/s]Loading weights:  22%|██▏       | 160/723 [00:00<00:02, 275.48it/s]Loading weights:  27%|██▋       | 195/723 [00:00<00:01, 274.57it/s]Loading weights:  31%|███       | 225/723 [00:00<00:01, 276.82it/s]Loading weights:  36%|███▌      | 257/723 [00:01<00:01, 283.06it/s]Loading weights:  40%|████      | 291/723 [00:01<00:01, 297.69it/s]Loading weights:  45%|████▍     | 322/723 [00:01<00:01, 299.90it/s]Loading weights:  49%|████▉     | 356/723 [00:01<00:01, 308.45it/s]Loading weights:  54%|█████▎    | 388/723 [00:01<00:01, 303.17it/s]Loading weights:  58%|█████▊    | 419/723 [00:01<00:01, 296.42it/s]Loading weights:  83%|████████▎ | 602/723 [00:01<00:00, 733.20it/s]Loading weights: 100%|██████████| 723/723 [00:01<00:00, 418.66it/s]
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+[h264 @ 0x555afcf7ae00] mmco: unref short failure
+/data02/later-use/handoff_20261223/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py:1515: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /data00/iobench/cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1487.)
+  split_sizes = (image_grid_thw.prod(-1) // self.visual.spatial_merge_size**2).tolist()
+SAVED iA_69g87Ilw 620.65 10.107043328
+4B diagnostic saved /data02/later-use/handoff_acl27_55b7d53/output/9c8de3511e8e26282a2031a616b6f3ad2f37417b/job6a/smoke/iA_69g87Ilw.json B1 original-order digest 931e09103f7fa779438b4670aaf113255fb3ba77153c31078d1fdc458f86b39f
+4B B1 disagreement. Return JSON and log. Hold main.
